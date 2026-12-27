@@ -4,7 +4,7 @@ import ReactCardFlip from 'react-card-flip';
 import { Link } from 'react-router-dom';
 
 import { getCareFacts } from '../careFacts';
-import { formatDate } from '../dates';
+import { formatDate, formatLifespan } from '../dates';
 import { fetchDetails, getSavedDetails, hasFreeDetails } from '../perenual';
 import CardNotes from './CardNotes';
 import EntryPhoto from './EntryPhoto';
@@ -13,15 +13,6 @@ import GravestoneIcon from './GravestoneIcon';
 import PencilIcon from './PencilIcon';
 import PlantPhoto from './PlantPhoto';
 import RatingIcons from './RatingIcons';
-
-// "Apr 23 - Dec 27, 2026", with both years if they're different.
-// Plants buried before death dates were saved only have the first date.
-function formatLifespan(date, deathDate) {
-  if (!date || !deathDate) return formatDate(date || deathDate);
-  const start = formatDate(date);
-  const sameYear = date.slice(0, 4) === deathDate.slice(0, 4);
-  return `${sameYear ? start.split(',')[0] : start} – ${formatDate(deathDate)}`;
-}
 
 // The front shows your latest diary photo of the plant, if there is one.
 function PlantCard({ plant, diaryPhoto, latestEntry, diaryLoaded, handleKillPlant, isDead = false }) {

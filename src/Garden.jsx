@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import PlantDeck from './Components/PlantDeck';
 import HomeLink from './Components/HomeLink';
 import { getToday } from './dates';
+import { saveEntry } from './diary';
 import { loadPlants } from './plants';
 import AddPlantOverlay from './Components/AddPlantOverlay';
 import { NavLink } from 'react-router-dom';
@@ -39,6 +40,15 @@ function Garden() {
       localStorage.setItem('deadPlants', JSON.stringify(updatedDeadPlants));
       return updatedDeadPlants;
     });
+
+    saveEntry({
+      plantUid: deadPlant.uid,
+      plantName: deadPlant.name,
+      date: deadPlant.deathDate,
+      note: '',
+      photo: null,
+      died: true,
+    }).catch((error) => console.error('Could not add the death to the diary:', error));
   };
 
   return (

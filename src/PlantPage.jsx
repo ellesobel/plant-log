@@ -1,10 +1,12 @@
 import { useParams, useLocation, NavLink } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 
+import GravestoneIcon from './Components/GravestoneIcon';
 import PinnedNote from './Components/PinnedNote';
 import PlantDiary from './Components/PlantDiary';
 import QuickFacts from './Components/QuickFacts';
 import './PlantPage.css'
+import { formatLifespan } from './dates';
 import { fetchDetails, getSavedDetails } from './perenual';
 import { loadAllPlants, savePinnedNote } from './plants';
 import { toPhotoInfo, usePlantPhoto } from './usePlantPhoto';
@@ -17,6 +19,7 @@ function PlantPage() {
     const gardenPlant = plants.find(({ uid }) => uid === location.state?.plant?.uid)
         || plants.find((plant) => String(plant.id) === id);
     const savedPlant = gardenPlant || location.state?.plant;
+    const isDead = Boolean(gardenPlant?.isDead);
     const [details, setDetails] = useState(() => getSavedDetails(id));
     const [loading, setLoading] = useState(!details);
 
@@ -45,10 +48,12 @@ function PlantPage() {
     const photo = usePlantPhoto(toPhotoInfo({ ...plantData, photoVariant: savedPlant?.photoVariant }));
 
     return (
-        <div className="plant-page">
+        <div className={`plant-page ${isDead ? 'plant-page-dead' : ''}`}>
 
             <figure className="plant-photo">
-                <NavLink to="/garden" id="back-garden-link" className="btn btn-secondary" end>Return to garden</NavLink>
+                <NavLink to={isDead ? '/graveyard' : '/garden'} id="back-garden-link" className="btn btn-secondary" end>
+                    {isDead ? 'Return to graveyard' : 'Return to garden'}
+                </NavLink>
                 <img
                     src={photo.src.replace(/(inaturalist.*)\/medium\./, '$1/large.')}
                     onError={photo.onError}
@@ -70,6 +75,12 @@ function PlantPage() {
             <div className='plant-facts'>
                 <h1 id="plant-name">{plantData.common_name}</h1>
                 <h2 id="plant-scientific-name">{plantData.scientific_name}</h2>
+                {isDead && (
+                    <p className="plant-lifespan">
+                        <GravestoneIcon />
+                        {gardenPlant.deathDate ? formatLifespan(gardenPlant.date, gardenPlant.deathDate) : 'In the graveyard'}
+                    </p>
+                )}
                 <div className='words-for-plants'>
                     {gardenPlant && (
                         <PinnedNote

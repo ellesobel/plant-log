@@ -89,6 +89,27 @@
 .plant-page h2{
     margin-bottom: 24px;
 }
+
+/* Gray, like the graveyard */
+.plant-page-dead {
+    filter: grayscale();
+}
+
+.plant-lifespan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    color: var(--ink-muted);
+}
+
+.plant-lifespan svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
 @media (max-width:1250px) {
     .plant-page{
         flex-direction: column;
