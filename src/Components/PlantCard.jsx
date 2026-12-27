@@ -27,7 +27,7 @@ function PlantCard({ plant, handleKillPlant, isDead = false }) {
           <h4 className="flip-label">{plant.name}</h4>
           <img src={
             !plant.imageUrl ||
-              plant.imageUrl === "https://perenual.com/storage/image/upgrade_access.jpg"
+              plant.imageUrl.includes('upgrade_access.jpg')
               ? backupImage
               : plant.imageUrl
           }

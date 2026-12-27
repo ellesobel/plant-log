@@ -46,7 +46,7 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
       name: selectedPlant.common_name,
       id: selectedPlant.id,
       imageUrl:
-        selectedPlant.default_image?.medium_url === "https://perenual.com/storage/image/upgrade_access.jpg"
+        selectedPlant.default_image?.medium_url?.includes('upgrade_access.jpg')
           ? backupImage
           : selectedPlant.default_image?.medium_url,
 
@@ -80,8 +80,8 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
                 {searchResults.map((plant) => (
                   <div key={plant.id} className="plant-result">
                     {
-                      (plant.default_image?.medium_url === "https://perenual.com/storage/image/upgrade_access.jpg")
-                        ? <img src='./src/assets/no_plant_pic.gif' alt={plant.common_name}></img>
+                      (plant.default_image?.medium_url?.includes('upgrade_access.jpg'))
+                        ? <img src={backupImage} alt={plant.common_name}></img>
                         : <img src={plant.default_image?.medium_url} alt={plant.common_name} />
                     }
                     <p>{plant.common_name}</p>

@@ -1,4 +1,5 @@
 import "./LogPlantForm.css"
+import backupImage from '../assets/no_plant_pic.gif';
 
 function LogPlantForm({ selectedPlant, date, setDate, notes, setNotes, handleAddPlant, goBack }) {
   return (
@@ -7,8 +8,8 @@ function LogPlantForm({ selectedPlant, date, setDate, notes, setNotes, handleAdd
       <div className="overlay-content">
         <div id="left-side">
           {
-            (selectedPlant.default_image?.medium_url === "https://perenual.com/storage/image/upgrade_access.jpg")
-              ? <img src='./src/assets/no_plant_pic.gif' alt={selectedPlant.common_name}></img>
+            (selectedPlant.default_image?.medium_url?.includes('upgrade_access.jpg'))
+              ? <img src={backupImage} alt={selectedPlant.common_name}></img>
               : <img src={selectedPlant.default_image?.medium_url} alt={selectedPlant.common_name} />
           }
         </div>

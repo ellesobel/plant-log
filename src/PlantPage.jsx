@@ -5,6 +5,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 
 
 import './PlantPage.css'
+import backupImage from './assets/no_plant_pic.gif';
 
 function PlantPage() {
     const { id } = useParams();
@@ -47,8 +48,10 @@ function PlantPage() {
 
             <img
                 src={
-                    plantData.default_image?.original_url ||
-                    './assets/no_plant_pic.gif'
+                    !plantData.default_image?.original_url ||
+                    plantData.default_image.original_url.includes('upgrade_access.jpg')
+                        ? backupImage
+                        : plantData.default_image.original_url
                 }
                 alt={plantData.common_name}
             />
