@@ -81,11 +81,8 @@
 .card-title i {
     display: block;
     margin-top: 2px;
-    overflow: hidden;
     color: var(--lightgreen);
-    font-size: 14px;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    line-height: 1.2;
 }
 
 .card-ratings {
@@ -113,12 +110,50 @@
 }
 
 .card-notes {
+    display: flex;
     flex: 1;
+    flex-direction: column;
+    gap: 7px;
     min-height: 0;
     overflow-y: auto;
-    overflow-wrap: anywhere;
     font-size: 14px;
     line-height: 1.35;
+}
+
+.card-notes > div {
+    display: flex;
+    flex-shrink: 0;
+    gap: 7px;
+}
+
+.card-notes svg {
+    flex-shrink: 0;
+    width: 13px;
+    height: 13px;
+    margin-top: 3px;
+    fill: var(--lightgreen);
+}
+
+.card-notes p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.card-notes b {
+    color: var(--medgreen);
+    font-weight: normal;
+}
+
+/* Keep both in view; the full text is on the details page. */
+.card-notes-both p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+}
+
+.card-notes-both:has(+ .card-ratings) p {
+    -webkit-line-clamp: 2;
 }
 
 .card-actions {

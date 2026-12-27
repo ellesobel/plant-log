@@ -35,6 +35,7 @@ function PlantDeck({ plants, handleKillPlant, isDead = false }) {
             <PlantCard
               plant={plant}
               diaryPhoto={getDiaryPhoto(plant)}
+              latestEntry={entries?.find((entry) => entry.plantUid === plant.uid)}
               diaryLoaded={Boolean(loaded)}
               handleKillPlant={handleKillPlant}
               isDead={isDead}

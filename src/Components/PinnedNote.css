@@ -1,0 +1,58 @@
+.pin-icon {
+    flex-shrink: 0;
+    fill: var(--lightgreen);
+}
+
+.pinned-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 90%;
+    padding: 14px 16px;
+    border-radius: 3px;
+    background-color: #fffaf2;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-align: left;
+    box-shadow: 0 1px 2px rgba(60, 40, 10, .25), 0 4px 10px rgba(60, 40, 10, .1);
+}
+
+.pinned-note .pin-icon {
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+}
+
+.pinned-note > p {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    font-size: 17px;
+    line-height: 1.45;
+    cursor: text;
+}
+
+.pinned-note > button {
+    padding: 2px 0;
+}
+
+.pinned-note form {
+    flex: 1;
+    min-width: 0;
+}
+
+.pinned-note textarea {
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 9px 11px;
+    border: 1px solid #cbbfa9;
+    border-radius: 8px;
+    background-color: white;
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.45;
+    resize: vertical;
+}

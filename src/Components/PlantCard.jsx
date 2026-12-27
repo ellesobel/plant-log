@@ -9,6 +9,8 @@ import { fetchDetails, getSavedDetails, hasFreeDetails } from '../perenual';
 import EntryPhoto from './EntryPhoto';
 import FitText from './FitText';
 import GravestoneIcon from './GravestoneIcon';
+import PencilIcon from './PencilIcon';
+import PinIcon from './PinIcon';
 import PlantPhoto from './PlantPhoto';
 import RatingIcons from './RatingIcons';
 
@@ -22,7 +24,7 @@ function formatLifespan(date, deathDate) {
 }
 
 // The front shows your latest diary photo of the plant, if there is one.
-function PlantCard({ plant, diaryPhoto, diaryLoaded, handleKillPlant, isDead = false }) {
+function PlantCard({ plant, diaryPhoto, latestEntry, diaryLoaded, handleKillPlant, isDead = false }) {
   const [flipped, setFlipped] = useState(false);
   const [details, setDetails] = useState(() => getSavedDetails(plant.id));
   const [loading, setLoading] = useState(false);
@@ -57,6 +59,7 @@ function PlantCard({ plant, diaryPhoto, diaryLoaded, handleKillPlant, isDead = f
     { label: 'Care', icon: 'trowel', fact: maintenance },
   ].filter(({ fact }) => fact);
   const dates = isDead ? formatLifespan(plant.date, plant.deathDate) : formatDate(plant.date);
+  const entryText = latestEntry?.note || (latestEntry?.died ? 'Moved to the graveyard' : 'Added a photo');
   const scientificName = plant.scientificName || details?.scientific_name?.[0];
 
   return (
@@ -76,12 +79,27 @@ function PlantCard({ plant, diaryPhoto, diaryLoaded, handleKillPlant, isDead = f
       <div className="card card-back" onClick={flip} inert={flipped ? undefined : ''}>
         <button type="button" className="card-title" aria-label={`${plant.name}, flip card`}>
           <FitText as="h4" className="card-name" maxSize={20} minSize={13} maxHeight={46}>{plant.name}</FitText>
-          {scientificName && <i>{scientificName}</i>}
+          {scientificName && (
+            <FitText as="i" maxSize={14} minSize={11} maxHeight={18}>{scientificName}</FitText>
+          )}
         </button>
 
         <small>{isDead ? dates : `Added ${dates}`}</small>
 
-        <p className="card-notes">{plant.details}</p>
+        <div className={`card-notes ${plant.details && latestEntry ? 'card-notes-both' : ''}`}>
+          {plant.details && (
+            <div title="Pinned note">
+              <PinIcon />
+              <p>{plant.details}</p>
+            </div>
+          )}
+          {latestEntry && (
+            <div title="Latest diary entry">
+              <PencilIcon />
+              <p><b>{formatDate(latestEntry.date, { month: 'short', day: 'numeric' })}</b> {entryText}</p>
+            </div>
+          )}
+        </div>
 
         {loading && <small>Loading care info...</small>}
         {ratings.length > 0 && (
@@ -114,9 +132,7 @@ function PlantCard({ plant, diaryPhoto, diaryLoaded, handleKillPlant, isDead = f
                 aria-label={`Write a diary entry about ${plant.name}`}
                 title="Write a diary entry"
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 21l1.300-5.200L15.600 4.500l3.900 3.900L8.200 19.700ZM16.800 3.300l1.100-1.100a1.500 1.500 0 0 1 2.100 0l1.800 1.800a1.500 1.500 0 0 1 0 2.100l-1.100 1.100Z" />
-                </svg>
+                <PencilIcon />
               </Link>
               <button
                 type="button"

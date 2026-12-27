@@ -1,11 +1,12 @@
 import { useParams, useLocation, NavLink } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 
+import PinnedNote from './Components/PinnedNote';
 import PlantDiary from './Components/PlantDiary';
 import QuickFacts from './Components/QuickFacts';
 import './PlantPage.css'
 import { fetchDetails, getSavedDetails } from './perenual';
-import { loadAllPlants } from './plants';
+import { loadAllPlants, savePinnedNote } from './plants';
 import { toPhotoInfo, usePlantPhoto } from './usePlantPhoto';
 
 function PlantPage() {
@@ -64,6 +65,16 @@ function PlantPage() {
                 <h1 id="plant-name">{plantData.common_name}</h1>
                 <h2 id="plant-scientific-name">{plantData.scientific_name}</h2>
                 <div className='words-for-plants'>
+                    {gardenPlant && (
+                        <PinnedNote
+                            key={gardenPlant.uid}
+                            note={gardenPlant.details}
+                            onSave={(note) => {
+                                savePinnedNote(gardenPlant.uid, note);
+                                setPlants(loadAllPlants());
+                            }}
+                        />
+                    )}
                     <p className="description">{plantData.description}</p>
 
                     {loading

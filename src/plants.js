@@ -31,3 +31,14 @@ export function markDead(uid, deathDate) {
     : deadPlants.map((p) => (p.uid === uid ? { ...p, deathDate } : p))));
   localStorage.setItem('plants', JSON.stringify(plants.filter((p) => p.uid !== uid)));
 }
+
+// Changes a plant's pinned note, wherever the plant is. Throws if there's no space.
+export function savePinnedNote(uid, details) {
+  for (const key of ['plants', 'deadPlants']) {
+    const plants = loadPlants(key);
+    if (!plants.some((plant) => plant.uid === uid)) continue;
+    localStorage.setItem(key, JSON.stringify(
+      plants.map((plant) => (plant.uid === uid ? { ...plant, details } : plant)),
+    ));
+  }
+}
