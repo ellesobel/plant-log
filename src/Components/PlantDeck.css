@@ -3,7 +3,7 @@
     flex-wrap: wrap;
     gap: 20px;
     padding: 40px;
-    z-index: 1;
+    position: relative;
     transition: all .5s ease;
 }
 

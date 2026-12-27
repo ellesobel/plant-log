@@ -1,9 +1,16 @@
+import { motion } from 'framer-motion';
 import "./LogPlantForm.css"
 import backupImage from '../assets/no_plant_pic.gif';
 
 function LogPlantForm({ selectedPlant, date, setDate, notes, setNotes, handleAddPlant, goBack }) {
   return (
-    <div className="log-plant-form">
+    <motion.div
+      className="log-plant-form"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+    >
       <button onClick={goBack} id="back">← Back</button>
       <div className="overlay-content">
         <div id="left-side">
@@ -38,7 +45,7 @@ function LogPlantForm({ selectedPlant, date, setDate, notes, setNotes, handleAdd
         </div>
       </div>
       <button onClick={handleAddPlant} id="add-plant">Add Plant to Garden</button>
-    </div >
+    </motion.div>
   );
 }
 

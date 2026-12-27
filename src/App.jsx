@@ -1,6 +1,6 @@
-import React, {useEffect} from 'react'
+import React from 'react'
 import axios from 'axios'
-import { NavLink, Link, useNavigate } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 
 import './App.css'
 
@@ -10,23 +10,6 @@ const apiKey = "sk-Kpae681501237719310187";
 axios.defaults.headers.common['x-api-key'] = apiKey;
 
 function App() {
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    const link = document.getElementById('garden-link');
-    if (link) {
-      link.addEventListener('click', function (e) {
-        e.preventDefault();
-        const home = document.getElementById('home');
-        home.classList.add('fade-out');
-        setTimeout(() => {
-          navigate('/garden');
-        }, 500);
-
-      });
-    }
-  }, []);
-
   return (
     <div className="app">
 

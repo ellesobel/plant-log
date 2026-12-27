@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import PlantDeck from './Components/PlantDeck';
 import AddPlantOverlay from './Components/AddPlantOverlay';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
 import './Garden.css';
 
 function Garden() {
@@ -9,7 +10,6 @@ function Garden() {
   const [showOverlay, setShowOverlay] = useState(false);
   const [deadPlants, setDeadPlants] = useState([]);
 
-  const navigate = useNavigate();
 
 
   useEffect(() => {
@@ -58,22 +58,6 @@ function Garden() {
     });
   };
 
-  useEffect(() => {
-    const link = document.getElementById('graveyard-link');
-    if (link) {
-      link.addEventListener('click', function (e) {
-        e.preventDefault();
-        const garden = document.getElementById('garden');
-        garden.classList.add('fade-out');
-        setTimeout(() => {
-          navigate('/graveyard');
-        }, 500);
-
-      });
-    }
-  }, []);
-
-
   return (
     <div className="garden" id="garden">
       <nav>
@@ -93,12 +77,15 @@ function Garden() {
         Log New Plant
       </button>
 
-      {showOverlay && (
-        <AddPlantOverlay
-          addPlant={addPlant}
-          closeOverlay={() => setShowOverlay(false)}
-        />
-      )}
+      <AnimatePresence>
+        {showOverlay && (
+          <AddPlantOverlay
+            key="add-plant"
+            addPlant={addPlant}
+            closeOverlay={() => setShowOverlay(false)}
+          />
+        )}
+      </AnimatePresence>
 
       <PlantDeck plants={plants} handleKillPlant={handleKillPlant} />
 

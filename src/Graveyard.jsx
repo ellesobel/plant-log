@@ -3,33 +3,16 @@ import './Graveyard.css';
 
 import { useState, useEffect } from 'react';
 import PlantDeck from './Components/PlantDeck';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 
 function Graveyard() {
     const [deadPlants, setDeadPlants] = useState([]);
 
-    const navigate = useNavigate();
-
     useEffect(() => {
         const storedDeadPlants = localStorage.getItem('deadPlants');
         if (storedDeadPlants) {
             setDeadPlants(JSON.parse(storedDeadPlants));
-        }
-    }, []);
-
-    useEffect(() => {
-        const link = document.getElementById('garden-link');
-        if (link) {
-            link.addEventListener('click', function (e) {
-                e.preventDefault();
-                const graveyard = document.getElementById('graveyard');
-                graveyard.classList.add('fade-out');
-                setTimeout(() => {
-                    navigate('/garden');
-                }, 500);
-
-            });
         }
     }, []);
 
@@ -46,11 +29,9 @@ function Graveyard() {
             </nav>
 
             <h1>My Plant Graveyard</h1>
-            <button id="return-garden-btn">
-                <NavLink to="/garden" end id="garden-link">
-                    Return to Garden
-                </NavLink>
-            </button>
+            <NavLink to="/garden" end id="return-garden-btn">
+                Return to Garden
+            </NavLink>
 
             <PlantDeck plants={deadPlants} isDead={true} />
 

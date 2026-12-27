@@ -86,16 +86,6 @@
   border: solid 3px var(--medgreen);
 }
 
-#choose-plant:hover {
-  background-color: var(--bkgd);
-  color: var(--medgreen);
-  border-top: solid 3px var(--medgreen);
-}
-#choose-plant{
-  border-top: solid 3px var(--medgreen);
-
-}
-
 .search-box {
   display: flex;
   flex-direction: column;
@@ -107,7 +97,17 @@
   box-sizing: border-box;
 }
 
+.search-step {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .search-results-wrapper {
+  box-sizing: border-box;
   flex: 1;
   width: 100%;
   max-width: 1400px;
@@ -115,6 +115,13 @@
   padding-bottom: 40px;
   padding-left: 5%;
   padding-right: 5%;
+}
+
+.search-message {
+  margin-top: 150px;
+  color: var(--bkgd);
+  font-size: 26px;
+  font-style: italic;
 }
 
 .search-results {
@@ -128,50 +135,65 @@
 }
 
 .plant-result {
-  color: var(--medgreen);
   display: flex;
   flex-direction: column;
   flex: 1 1 200px;
-  width: 20%;
   max-width: 200px;
-  width: 200px;
-  box-sizing: border-box;
-}
-
-.plant-result p {
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
   background-color: var(--bkgd);
-  box-sizing: border-box;
-  padding: 0 12px;
-  line-height: 1.15;
-  height: 70px;
-  text-align: center;
-  align-content: center;
-  margin-top: -10px;
-  text-transform: capitalize;
+  color: var(--medgreen);
+  font-family: 'Times New Roman', Times, serif;
+  outline: 4px solid transparent;
+  transition: translate .2s ease, outline-color .2s ease, box-shadow .2s ease, filter .2s ease;
 }
 
 .plant-result img {
-  border-radius: 20px 20px 0px 0px;
+  display: block;
   background-color: var(--dark);
   object-fit: cover;
   width: 100%;
   height: 200px;
 }
 
-.plant-result button {
-  font-size: 4rem;
-  margin-top: -5px;
-  cursor: pointer;
-  font-size: 20px;
-  font-weight: bolder;
+.plant-result .plant-result-name {
+  position: static;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 70px;
+  padding: 0 12px;
+  line-height: 1.15;
+  text-align: center;
+  align-content: center;
+  text-transform: capitalize;
+  color: inherit;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+/* Highlight the plant that a click will pick... */
+.plant-result:hover,
+.plant-result:focus-visible {
+  translate: 0 -8px;
+  outline-color: var(--lightgreen);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6);
+}
+
+.plant-result:hover .plant-result-name,
+.plant-result:focus-visible .plant-result-name {
   background-color: var(--medgreen);
   color: var(--bkgd);
-  border: none;
-  border-radius: 0px 0px 20px 20px;
-  padding: 10px;
-  transition: all .2s ease;
-  font-family: 'Times New Roman', Times, serif;
-  letter-spacing: 3px;
+}
+
+.plant-result:active {
+  translate: 0 -3px;
+}
+
+/* ...and dim the others. */
+.search-results:has(.plant-result:hover) .plant-result:not(:hover) {
+  filter: brightness(0.55);
 }
 
 @media (max-width: 750px) {

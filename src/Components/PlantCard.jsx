@@ -1,5 +1,5 @@
 import './PlantCard.css';
-import { useState, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import React from "react";
 import ReactCardFlip from 'react-card-flip';
 import { Link } from 'react-router-dom';
@@ -17,7 +17,13 @@ function PlantCard({ plant, handleKillPlant, isDead = false }) {
     setFlipped(!flipped);
   };
 
-  const killPlant = () => {
+  // The card stays on screen while it fades out, so ignore extra clicks.
+  const killed = useRef(false);
+
+  const killPlant = (e) => {
+    e.stopPropagation(); // don't flip the card as it leaves
+    if (killed.current) return;
+    killed.current = true;
     handleKillPlant(plant);
   };
 
@@ -42,7 +48,7 @@ function PlantCard({ plant, handleKillPlant, isDead = false }) {
             <FitText as="h3" className="plant-name" maxSize={27} minSize={16} maxHeight={62}>{plant.name}</FitText>
             <h4 className="plant-date">Date Acquired: {plant.date}</h4>
             <p className="plant-details"><strong>Notes: </strong> {plant.details}</p>
-            <Link to={`/plants/${plant.id}`}   state={{ plant }}>
+            <Link to={`/plants/${plant.id}`}   state={{ plant }} onClick={(e) => e.stopPropagation()}>
               <button
                 id="more-details"
                 style={isDead ? { marginBottom: "20px" } : {}}>

@@ -11,6 +11,8 @@
     font-family: 'Times New Roman', Times, serif;
     border-radius: 12px;
     position: relative;
+    outline: solid 3px transparent;
+    transition: all .2s ease;
 
 }
 #back-garden-btn {
@@ -20,7 +22,7 @@
 #back-garden-link:hover {
     color: var(--medgreen);
     background-color: var(--bkgd);
-    outline: solid 3px var(--medgreen);
+    outline-color: var(--medgreen);
 }
 
 #back-garden-link a {

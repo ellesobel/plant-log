@@ -1,1 +1,39 @@
+/* Cursors: arrow by default, hand on anything clickable,
+   text cursor only where you can type or would want to copy text. */
+:root {
+  cursor: default;
+}
 
+a,
+button,
+input[type="date"],
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+input[type="text"],
+textarea,
+.description,
+.plant-info p,
+#plant-name,
+#plant-scientific-name {
+  cursor: text;
+}
+
+.searching,
+.searching button {
+  cursor: progress;
+}
+
+button,
+nav a,
+footer a {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -9,44 +9,27 @@
     width: 100%;
 }
 
-#graveyard {
-    opacity: 1;
-    transition: opacity .6s ease;
-}
-
-#graveyard.fade-out {
-    opacity: 0;
-}
-
 footer {
     width: 400px;
     margin: auto;
 }
 #return-garden-btn {
+  display: inline-block;
   background-color: var(--dark);
+  color: var(--bkgd);
   padding: 10px 17px;
   border-radius: 12px;
-  border: none;
-  cursor: pointer;
-}
-
-#garden-link {
   text-decoration: none;
-    color: var(--bkgd);
   font-size: 20px;
   font-family: 'Times New Roman', Times, serif;
+  outline: 3px solid transparent;
+  transition: all .2s ease;
 }
 
 #return-garden-btn:hover {
-    background-color:var(--bkgd);
-  outline: 3px solid var(--dark)
-}
-
-#return-garden-btn:hover #garden-link {
+  background-color: var(--bkgd);
   color: var(--dark);
-
-  /* text outline */
-  -webkit-text-stroke: 0.6px var(--dark);
+  outline-color: var(--dark);
 }
 
 @media(max-width:500px) {

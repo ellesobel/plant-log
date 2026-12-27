@@ -62,27 +62,17 @@ span {
     font-size: 20px;
     font-family: 'Times New Roman', Times, serif;
     border-radius: 12px;
+    outline: solid 3px transparent;
     transition: all .2s ease;
-    cursor: pointer;
 }
 
 #new-plant-btn:hover{
     background-color: var(--bkgd);
     color: var(--medgreen);
-    outline: solid 3px var(--medgreen);
-    transition: none;
+    outline-color: var(--medgreen);
 }
 
 
-
-#garden {
-    opacity: 1;
-    transition: opacity .6s ease;
-}
-
-#garden.fade-out {
-    opacity: 0;
-}
 
 footer {
     width: 400px;
@@ -91,6 +81,8 @@ footer {
     position: fixed;
     right: -50px;
     bottom: 0px;
+    /* the box is much bigger than its button: let clicks through */
+    pointer-events: none;
 }
 
 footer a {
@@ -104,11 +96,14 @@ footer a {
     border-radius: 12px;
     position: relative;
     top: 100px;
+    pointer-events: auto;
+    outline: solid 3px transparent;
+    transition: all .2s ease;
 }
 footer a:hover{
     color: var(--dark);
     background-color:var(--bkgd);
-    outline: solid 3px var(--dark);
+    outline-color: var(--dark);
 }
 
 @media (max-width: 680px){
