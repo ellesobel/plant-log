@@ -6,12 +6,13 @@ import { Link } from 'react-router-dom';
 
 
 import FitText from './FitText';
-import backupImage from '../assets/no_plant_pic.gif';
+import { usePlantPhoto } from '../plantDetails';
 
 
 
 function PlantCard({ plant, handleKillPlant, isDead = false }) {
   const [flipped, setFlipped] = useState(false);
+  const [photo, handlePhotoError] = usePlantPhoto(plant.id, plant.imageUrl);
 
   const toggleFlip = () => {
     setFlipped(!flipped);
@@ -32,13 +33,7 @@ function PlantCard({ plant, handleKillPlant, isDead = false }) {
       <div className='card-front'>
         <button onClick={toggleFlip} className="card-front-content">
           <FitText as="h4" className="flip-label" maxSize={28} minSize={16} maxHeight={76}>{plant.name}</FitText>
-          <img src={
-            !plant.imageUrl ||
-              plant.imageUrl.includes('upgrade_access.jpg')
-              ? backupImage
-              : plant.imageUrl
-          }
-            alt={plant.name} className="plant-image" />
+          <img src={photo} onError={handlePhotoError} alt={plant.name} className="plant-image" />
         </button>
       </div>
 

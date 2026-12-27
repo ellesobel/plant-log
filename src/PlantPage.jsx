@@ -1,10 +1,10 @@
 import { useParams, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import axios from 'axios';
 import { NavLink, useNavigate } from 'react-router-dom';
 
 
 import './PlantPage.css'
+import { fetchDetails, getCachedDetails, hasPhoto, isExpired } from './plantDetails';
 import backupImage from './assets/no_plant_pic.gif';
 
 function PlantPage() {
@@ -14,27 +14,20 @@ function PlantPage() {
     const [plantData, setPlantData] = useState(plantFromState || null);
 
     useEffect(() => {
-        const cached = localStorage.getItem(`plant-${id}`);
+        const cached = getCachedDetails(id);
         if (cached) {
-            setPlantData(JSON.parse(cached));
-            return;
+            setPlantData(cached);
+            // Saved facts stay good, but the photo link may need renewing.
+            if (!isExpired(cached.default_image?.original_url)) return;
         }
 
-        async function fetchPlantDetails() {
-            try {
-                const response = await axios.get(
-                    `https://perenual.com/api/v2/species/details/${id}?key=sk-Kpae681501237719310187`
-                );
-                setPlantData(response.data);
-                localStorage.setItem(`plant-${id}`, JSON.stringify(response.data));
-            } catch (error) {
-                console.error("Error fetching plant details:", error);
-            }
-        }
-
-        if (id) {
-            fetchPlantDetails();
-        }
+        let active = true;
+        fetchDetails(id)
+            .then((details) => {
+                if (active) setPlantData(details);
+            })
+            .catch((error) => console.error("Error fetching plant details:", error));
+        return () => { active = false; };
     }, [id]);
 
 
@@ -42,17 +35,15 @@ function PlantPage() {
         return <div className="plant-page">Loading plant details...</div>;
     }
 
-    console.log("Plant Data:", plantData);
+    const photo = plantData.default_image?.original_url;
     return (
         <div className="plant-page">
 
             <img
-                src={
-                    !plantData.default_image?.original_url ||
-                    plantData.default_image.original_url.includes('upgrade_access.jpg')
-                        ? backupImage
-                        : plantData.default_image.original_url
-                }
+                src={hasPhoto(photo) && !isExpired(photo) ? photo : backupImage}
+                onError={(e) => {
+                    e.currentTarget.src = backupImage;
+                }}
                 alt={plantData.common_name}
             />
             <div className='plant-facts'>
