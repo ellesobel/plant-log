@@ -17,11 +17,15 @@
 
 .plant-name {
     margin-top: 20px;
-    margin-left: 5px;
-    margin-right: 5px;
     margin-bottom: -15px;
-    font-size: 27px;
+    padding: 0 12px;
+    line-height: 1.1;
     text-transform: capitalize;
+}
+
+.plant-date {
+    padding: 0 12px;
+    line-height: 1.2;
 }
 
 .plant-details {
@@ -118,10 +122,10 @@
     left: 0;
     right: 0;
     text-align: center;
-    font-size: 28px;
     color: var(--bkgd);
     background-color: rgba(0, 0, 0, 0.674);
-    padding: 4px 0;
+    padding: 4px 12px;
+    line-height: 1.1;
     z-index: 2;
     text-transform: capitalize;
 }

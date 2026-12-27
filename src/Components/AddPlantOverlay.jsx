@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import axios from 'axios';
 import LogPlantForm from './LogPlantForm';
+import FitText from './FitText';
 import './AddPlantOverlay.css'
 import backupImage from '../assets/no_plant_pic.gif';
 
@@ -84,7 +85,7 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
                         ? <img src={backupImage} alt={plant.common_name}></img>
                         : <img src={plant.default_image?.medium_url} alt={plant.common_name} />
                     }
-                    <p>{plant.common_name}</p>
+                    <FitText maxSize={20} minSize={13} maxHeight={70}>{plant.common_name}</FitText>
                     <button id="choose-plant" onClick={() => handleSelectPlant(plant)}>SELECT</button>
                   </div>
                 ))}
