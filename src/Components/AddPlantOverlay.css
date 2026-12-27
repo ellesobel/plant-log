@@ -98,8 +98,7 @@ html:has(.overlay) {
   color: var(--dark);
   font-family: Georgia, 'Times New Roman', Times, serif;
   text-align: left;
-  outline: 5px solid transparent;
-  transition: outline-color .12s, filter .12s, rotate .12s;
+  transition: filter .12s, rotate .12s;
 }
 
 .plant-result:nth-child(3n + 1) { rotate: -1.4deg; }
@@ -139,7 +138,11 @@ html:has(.overlay) {
 .plant-result:hover,
 .plant-result:focus-visible {
   rotate: 0deg;
-  outline-color: var(--lightgreen);
+}
+
+/* Only for people using the keyboard */
+.plant-result:focus-visible {
+  outline: 5px solid var(--lightgreen);
 }
 
 /* ...and the others dim. */
