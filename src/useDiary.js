@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { deleteEntry, getEntries, saveEntry } from './diary';
+import { markDead } from './plants';
 
 // entries is null until they've loaded.
 export function useDiary() {
@@ -22,7 +23,11 @@ export function useDiary() {
     entries,
     failed,
     reload,
-    save: async (entry) => { await saveEntry(entry); await reload(); },
+    save: async (entry) => {
+      if (entry.died) markDead(entry.plantUid, entry.date);
+      await saveEntry(entry);
+      await reload();
+    },
     remove: async (id) => { await deleteEntry(id); await reload(); },
   };
 }

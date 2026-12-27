@@ -11,7 +11,7 @@ import { toPhotoInfo, usePlantPhoto } from './usePlantPhoto';
 function PlantPage() {
     const { id } = useParams();
     const location = useLocation();
-    const [plants] = useState(loadAllPlants);
+    const [plants, setPlants] = useState(loadAllPlants);
     // Which of your plants this is, or the first of its species after opening a bare link.
     const gardenPlant = plants.find(({ uid }) => uid === location.state?.plant?.uid)
         || plants.find((plant) => String(plant.id) === id);
@@ -70,7 +70,7 @@ function PlantPage() {
                         ? <p className="rating-text">Loading plant details...</p>
                         : <QuickFacts plant={plantData} />}
 
-                    {gardenPlant && <PlantDiary plant={gardenPlant} plants={plants} />}
+                    {gardenPlant && <PlantDiary plant={gardenPlant} plants={plants} onDeath={() => setPlants(loadAllPlants())} />}
                 </div>
             </div>
         </div>

@@ -10,11 +10,15 @@ function EntryForm({ entry, plants, onChange, onSave, onCancel }) {
   const [date, setDate] = useState(entry.date || getToday);
   const [note, setNote] = useState(entry.note || '');
   const [photo, setPhoto] = useState(entry.photo || null);
+  const [died, setDied] = useState(Boolean(entry.died));
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
 
   // Dead plants only show up if the entry is already about one.
   const choices = plants.filter((plant) => !plant.isDead || plant.uid === entry.plantUid);
+
+  // Once an entry has sent a plant to the graveyard, that stays ticked.
+  const alreadyDead = plants.find(({ uid }) => uid === plantUid)?.isDead;
 
   const update = (setter) => (value) => {
     setter(value);
@@ -43,7 +47,7 @@ function EntryForm({ entry, plants, onChange, onSave, onCancel }) {
     const plant = plants.find(({ uid }) => uid === plantUid);
     if (!plant && plantUid !== entry.plantUid) return setMessage('Pick a plant first.');
     if (!plantUid) return setMessage('Pick a plant first.');
-    if (!note.trim() && !photo) return setMessage('Add a note or a photo first.');
+    if (!note.trim() && !photo && !died) return setMessage('Add a note or a photo first.');
 
     setBusy(true);
     try {
@@ -54,6 +58,7 @@ function EntryForm({ entry, plants, onChange, onSave, onCancel }) {
         date,
         note: note.trim(),
         photo,
+        died,
       });
     } catch (error) {
       console.error('Could not save the entry:', error);
@@ -76,7 +81,7 @@ function EntryForm({ entry, plants, onChange, onSave, onCancel }) {
                 name="plant"
                 value={plant.uid}
                 checked={plant.uid === plantUid}
-                onChange={() => update(setPlantUid)(plant.uid)}
+                onChange={() => { update(setPlantUid)(plant.uid); setDied(false); }}
               />
               <PlantPhoto plant={{ ...plant, perenualUrl: plant.imageUrl }} alt="" renew={false} />
               {plant.name}
@@ -95,6 +100,15 @@ function EntryForm({ entry, plants, onChange, onSave, onCancel }) {
             Note
             <textarea rows="7" value={note} onChange={(e) => update(setNote)(e.target.value)} />
           </label>
+          {!alreadyDead && (
+            <label className="entry-died">
+              <input type="checkbox" checked={died} onChange={(e) => update(setDied)(e.target.checked)} />
+              <div>
+                This plant died
+                {died && <small>Saving moves it to the graveyard.</small>}
+              </div>
+            </label>
+          )}
         </div>
 
         <div className="entry-photo-field">

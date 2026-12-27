@@ -97,3 +97,18 @@
         justify-content: center;
     }
 }
+
+.entry-death {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    color: #6d6a55;
+    font-size: 14px;
+}
+
+.entry-death svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}

@@ -127,7 +127,7 @@ function Diary() {
         <p role="status">{message}</p>
       </div>
 
-      {open && <EntryDialog open={open} setOpen={setOpen} plants={plants} save={save} remove={remove} />}
+      {open && <EntryDialog open={open} setOpen={setOpen} plants={plants} save={save} remove={remove} onDeath={() => setPlants(loadAllPlants())} />}
     </div>
   );
 }

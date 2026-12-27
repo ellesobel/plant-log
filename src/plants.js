@@ -17,3 +17,17 @@ export function loadAllPlants() {
     ...loadPlants('deadPlants').map((plant) => ({ ...plant, isDead: true })),
   ];
 }
+
+// Moves a plant to the graveyard, or corrects the date if it's already there.
+export function markDead(uid, deathDate) {
+  const plants = loadPlants('plants');
+  const deadPlants = loadPlants('deadPlants');
+  const plant = plants.find((p) => p.uid === uid);
+
+  // Saved to the graveyard first, so a full browser can't lose the plant.
+  // (This throws if there's no space, unlike store.)
+  localStorage.setItem('deadPlants', JSON.stringify(plant
+    ? [...deadPlants, { ...plant, deathDate }]
+    : deadPlants.map((p) => (p.uid === uid ? { ...p, deathDate } : p))));
+  localStorage.setItem('plants', JSON.stringify(plants.filter((p) => p.uid !== uid)));
+}

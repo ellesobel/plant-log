@@ -186,6 +186,31 @@ html:has(.entry-dialog[open]) {
     width: 190px;
 }
 
+.entry-text .entry-died {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    align-self: flex-start;
+    gap: 9px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.entry-text .entry-died input {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    translate: 0 2px;
+    accent-color: var(--medgreen);
+    cursor: pointer;
+}
+
+.entry-died small {
+    display: block;
+    margin-top: 2px;
+}
+
 .entry-photo-field {
     width: 200px;
 }

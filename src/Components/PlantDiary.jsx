@@ -6,7 +6,7 @@ import EntryDialog from './EntryDialog';
 import EntryWall from './EntryWall';
 
 // One plant's entries, for its details page.
-function PlantDiary({ plant, plants }) {
+function PlantDiary({ plant, plants, onDeath }) {
   const { entries, failed, save, remove } = useDiary();
   const [open, setOpen] = useState(null);
   const ownEntries = entries?.filter(({ plantUid }) => plantUid === plant.uid);
@@ -30,7 +30,7 @@ function PlantDiary({ plant, plants }) {
         <EntryWall entries={ownEntries} showNames={false} onOpen={(entry) => setOpen({ entry })} />
       )}
 
-      {open && <EntryDialog open={open} setOpen={setOpen} plants={plants} save={save} remove={remove} />}
+      {open && <EntryDialog open={open} setOpen={setOpen} plants={plants} save={save} remove={remove} onDeath={onDeath} />}
     </section>
   );
 }

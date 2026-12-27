@@ -1,5 +1,6 @@
 // Diary entries live in IndexedDB, since photos are too big for localStorage.
-// An entry: { id, plantUid, plantName, date, note, photo (a Blob or null), createdAt }
+// An entry: { id, plantUid, plantName, date, note, photo (a Blob or null),
+// died (true if the plant died that day), createdAt }
 import { loadPlants } from './plants';
 import { store } from './storage';
 

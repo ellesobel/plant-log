@@ -5,11 +5,12 @@ import { Link } from 'react-router-dom';
 import { formatDate } from '../dates';
 import EntryForm from './EntryForm';
 import EntryPhoto from './EntryPhoto';
+import GravestoneIcon from './GravestoneIcon';
 
 const LONG_DATE = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' };
 
 // open: { entry } to read one, { entry, editing: true } to write or change one.
-function EntryDialog({ open, setOpen, plants, save, remove }) {
+function EntryDialog({ open, setOpen, plants, save, remove, onDeath }) {
   const dialog = useRef(null);
   const [asking, setAsking] = useState(null); // 'delete' or 'discard'
   const [error, setError] = useState('');
@@ -59,7 +60,7 @@ function EntryDialog({ open, setOpen, plants, save, remove }) {
             entry={entry}
             plants={plants}
             onChange={() => { changed.current = true; }}
-            onSave={async (newEntry) => { await save(newEntry); close(); }}
+            onSave={async (newEntry) => { await save(newEntry); if (newEntry.died) onDeath(); close(); }}
             onCancel={tryToClose}
           />
         ) : (
@@ -72,6 +73,7 @@ function EntryDialog({ open, setOpen, plants, save, remove }) {
             <div>
               <h2>{entry.plantName}</h2>
               <small>{formatDate(entry.date, LONG_DATE)}</small>
+              {entry.died && <div className="entry-death"><GravestoneIcon /> Moved to the graveyard</div>}
               {entry.note && <p>{entry.note}</p>}
               <div className="entry-actions">
                 <button type="button" className="entry-main-btn" onClick={() => setOpen({ entry, editing: true })}>Edit</button>
