@@ -72,17 +72,17 @@ function PlantCard({ plant, handleKillPlant, isDead = false }) {
 
         <small>Added {formatDate(plant.date)}</small>
 
-        <div className="card-ratings">
-          {ratings.map(({ label, icon, fact }) => (
-            <div key={label} title={fact.text}>
-              {label}
-              <RatingIcons icon={icon} level={fact.level} />
-            </div>
-          ))}
-          {ratings.length === 0 && (
-            <small>{loading ? 'Loading care info...' : 'No care info for this plant'}</small>
-          )}
-        </div>
+        {loading && <small>Loading care info...</small>}
+        {ratings.length > 0 && (
+          <div className="card-ratings">
+            {ratings.map(({ label, icon, fact }) => (
+              <div key={label} title={fact.text}>
+                {label}
+                <RatingIcons icon={icon} level={fact.level} />
+              </div>
+            ))}
+          </div>
+        )}
 
         <p className="card-notes">{plant.details}</p>
 
