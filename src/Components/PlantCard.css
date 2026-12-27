@@ -141,14 +141,19 @@
 }
 
 .to-graveyard {
-    padding: 7px 0;
+    display: flex;
+    margin-right: -6px;
+    padding: 5px 6px;
     border: none;
     background: none;
     color: #6d6a55;
-    font-family: inherit;
-    font-size: 14px;
-    text-decoration: underline;
-    transition: color .2s ease;
+    transition: color .15s;
+}
+
+.to-graveyard svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
 }
 
 .to-graveyard:hover {
