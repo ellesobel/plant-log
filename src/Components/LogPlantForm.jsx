@@ -15,7 +15,7 @@ function LogPlantForm({ selectedPlant, date, setDate, notes, setNotes, handleAdd
       transition={{ duration: 0.15 }}
     >
       <div className="log-plant-top">
-        <button type="button" onClick={goBack} id="back">← Back to search</button>
+        <button type="button" onClick={goBack} id="back" className="btn btn-secondary btn-small">← Back to search</button>
         <CloseButton onClick={close} />
       </div>
       <div className="log-plant-columns">
@@ -45,7 +45,7 @@ function LogPlantForm({ selectedPlant, date, setDate, notes, setNotes, handleAdd
               onChange={(e) => setNotes(e.target.value)}
             />
           </label>
-          <button type="button" onClick={handleAddPlant} id="add-plant">Add to garden</button>
+          <button type="button" onClick={handleAddPlant} id="add-plant" className="btn">Add to garden</button>
         </div>
       </div>
     </motion.div>

@@ -48,7 +48,7 @@ function PlantPage() {
         <div className="plant-page">
 
             <figure className="plant-photo">
-                <NavLink to="/garden" id="back-garden-link" end>Return to Garden</NavLink>
+                <NavLink to="/garden" id="back-garden-link" className="btn btn-secondary" end>Return to garden</NavLink>
                 <img
                     src={photo.src.replace(/(inaturalist.*)\/medium\./, '$1/large.')}
                     onError={photo.onError}

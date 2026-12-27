@@ -89,36 +89,6 @@
     width: 190px;
 }
 
-#back {
-    padding: 4px 0;
-    border: none;
-    background: none;
-    color: var(--lightgreen);
-    font-family: inherit;
-    font-size: 15px;
-    transition: color .15s;
-}
-
-#back:hover {
-    color: var(--dark);
-}
-
-#add-plant {
-    align-self: flex-start;
-    padding: 11px 20px;
-    border: none;
-    border-radius: 10px;
-    background-color: var(--medgreen);
-    color: var(--bkgd);
-    font-family: inherit;
-    font-size: 18px;
-    transition: background-color .15s;
-}
-
-#add-plant:hover {
-    background-color: var(--dark);
-}
-
 .log-plant-form :focus-visible {
     outline: 3px solid var(--lightgreen);
     outline-offset: 2px;
@@ -143,4 +113,8 @@
     .log-plant-photo img {
         height: 210px;
     }
+}
+
+#add-plant {
+    align-self: flex-start;
 }

@@ -86,9 +86,9 @@ function Diary() {
           <h2>Notes and photos from the garden</h2>
         </div>
         <div className="diary-buttons">
-          <Link to="/garden" className="diary-return">← Return to Garden</Link>
+          <Link to="/garden" className="btn btn-secondary">← Return to garden</Link>
           {hasLivingPlants && (
-            <button type="button" className="entry-main-btn" onClick={() => setOpen({ entry: { plantUid: activeFilter }, editing: true })}>
+            <button type="button" className="btn" onClick={() => setOpen({ entry: { plantUid: activeFilter }, editing: true })}>
               New entry
             </button>
           )}
@@ -121,8 +121,8 @@ function Diary() {
 
       <div className="diary-backup">
         <p>Your garden and diary are only saved in this browser. Download a backup to keep them safe.</p>
-        <button type="button" className="entry-link-btn" onClick={downloadBackup}>Download backup</button>
-        <button type="button" className="entry-link-btn" onClick={() => fileInput.current.click()}>Restore backup</button>
+        <button type="button" className="btn btn-secondary btn-small" onClick={downloadBackup}>Download backup</button>
+        <button type="button" className="btn btn-secondary btn-small" onClick={() => fileInput.current.click()}>Restore backup</button>
         <input ref={fileInput} type="file" accept=".json,application/json" hidden onChange={restore} />
         <p role="status">{message}</p>
       </div>

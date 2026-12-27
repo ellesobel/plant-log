@@ -33,10 +33,6 @@
     cursor: text;
 }
 
-.pinned-note > button {
-    padding: 2px 0;
-}
-
 .pinned-note form {
     flex: 1;
     min-width: 0;

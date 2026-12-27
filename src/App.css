@@ -16,7 +16,6 @@
   margin: 0%;
 }
 
-
 #home {
   background-image: url('https://bloomscape.com/wp-content/uploads/2021/07/Succulents-scaled.jpg?ver=559429');
   background-color: rgba(0, 0, 0, 0.692);
@@ -32,27 +31,12 @@
   font-size: 60px;
 }
 
-
 #home h1 {
   color: var(--bkgd);
   text-shadow: 4px 4px 1px var(--darkgreen);
 }
 
-#home a {
-  background-color: var(--medgreen);
-  transition: all .2s ease;
-  font-family: Georgia, 'Times New Roman', Times, serif;
-  text-decoration: none;
-  color: var(--bkgd);
-  padding: 10px 20px;
-  border-radius: 100px;
-  font-size: 20px;
-  margin-top: 20px;
-  box-sizing: border-box;
-  border: 3px solid transparent;
-}
 
-#home a:hover {
-  box-shadow: 5px 5px 1px var(--bkgd);
-  border: 3px solid var(--bkgd);
+#home a {
+  margin-top: 20px;
 }

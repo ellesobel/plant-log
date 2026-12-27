@@ -21,7 +21,7 @@ function PinnedNote({ note, onSave }) {
 
   if (draft === null && !note) {
     return (
-      <button type="button" className="entry-link-btn" onClick={() => setDraft('')}>Add a pinned note</button>
+      <button type="button" className="btn btn-secondary btn-small" onClick={() => setDraft('')}>Add a pinned note</button>
     );
   }
 
@@ -31,7 +31,7 @@ function PinnedNote({ note, onSave }) {
       {draft === null ? (
         <>
           <p>{note}</p>
-          <button type="button" className="entry-link-btn" onClick={() => setDraft(note)}>Edit</button>
+          <button type="button" className="btn btn-secondary btn-small" onClick={() => setDraft(note)}>Edit</button>
         </>
       ) : (
         <form onSubmit={save}>
@@ -44,8 +44,8 @@ function PinnedNote({ note, onSave }) {
           />
           {error && <p className="entry-error" role="alert">{error}</p>}
           <div className="entry-actions">
-            <button type="submit" className="entry-main-btn">Save note</button>
-            <button type="button" className="entry-link-btn" onClick={() => setDraft(null)}>Cancel</button>
+            <button type="submit" className="btn">Save note</button>
+            <button type="button" className="btn btn-secondary" onClick={() => setDraft(null)}>Cancel</button>
           </div>
         </form>
       )}

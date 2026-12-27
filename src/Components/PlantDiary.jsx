@@ -17,7 +17,7 @@ function PlantDiary({ plant, plants, onDeath }) {
         <h3>Diary</h3>
         <button
           type="button"
-          className="entry-main-btn"
+          className="btn"
           onClick={() => setOpen({ entry: { plantUid: plant.uid }, editing: true })}
         >
           Add entry

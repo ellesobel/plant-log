@@ -48,10 +48,10 @@ function Garden() {
       <h1>My Garden</h1>
       <h2 id="slogan">Track your plants, note their needs, watch them thrive</h2>
 
-      <button id="new-plant-btn" onClick={() => setShowOverlay(true)}>
-        Log New Plant
+      <button id="new-plant-btn" className="btn" onClick={() => setShowOverlay(true)}>
+        Log new plant
       </button>
-      <NavLink to="/diary" id="diary-link" end>My Diary</NavLink>
+      <NavLink to="/diary" id="diary-link" className="btn btn-secondary" end>My diary</NavLink>
 
       <AnimatePresence>
         {showOverlay && (
@@ -66,7 +66,7 @@ function Garden() {
       <PlantDeck plants={plants} handleKillPlant={handleKillPlant} />
 
       <footer>
-        <NavLink to="/graveyard" id="graveyard-link" end> Visit Plant Graveyard </NavLink>
+        <NavLink to="/graveyard" id="graveyard-link" className="btn btn-secondary" end>Visit plant graveyard</NavLink>
       </footer>
     </div>
   );

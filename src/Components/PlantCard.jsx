@@ -117,7 +117,7 @@ function PlantCard({ plant, diaryPhoto, latestEntry, diaryLoaded, handleKillPlan
           <Link
             to={`/plants/${plant.id}`}
             state={{ plant }}
-            className="learn-more"
+            className="btn btn-small learn-more"
             onClick={(e) => e.stopPropagation()}
           >
             Learn more

@@ -16,8 +16,8 @@ function Graveyard() {
             <HomeLink />
 
             <h1>My Plant Graveyard</h1>
-            <NavLink to="/garden" end id="return-garden-btn">
-                Return to Garden
+            <NavLink to="/garden" end id="return-garden-btn" className="btn btn-secondary">
+                Return to garden
             </NavLink>
 
             <PlantDeck plants={deadPlants} isDead={true} />

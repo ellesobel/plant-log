@@ -76,14 +76,14 @@ function EntryDialog({ open, setOpen, plants, save, remove, onDeath }) {
               {entry.died && <div className="entry-death"><GravestoneIcon /> Moved to the graveyard</div>}
               {entry.note && <p>{entry.note}</p>}
               <div className="entry-actions">
-                <button type="button" className="entry-main-btn" onClick={() => setOpen({ entry, editing: true })}>Edit</button>
-                <button type="button" className="entry-link-btn" onClick={() => setAsking('delete')}>Delete</button>
+                <button type="button" className="btn" onClick={() => setOpen({ entry, editing: true })}>Edit</button>
+                <button type="button" className="btn btn-secondary" onClick={() => setAsking('delete')}>Delete</button>
                 {plant && (
-                  <Link to={`/plants/${plant.id}`} state={{ plant }} className="entry-link-btn" onClick={close}>
+                  <Link to={`/plants/${plant.id}`} state={{ plant }} className="btn btn-secondary" onClick={close}>
                     Plant details
                   </Link>
                 )}
-                <button type="button" className="entry-link-btn" onClick={close}>Close</button>
+                <button type="button" className="btn btn-secondary" onClick={close}>Close</button>
               </div>
             </div>
           </article>
@@ -94,12 +94,12 @@ function EntryDialog({ open, setOpen, plants, save, remove, onDeath }) {
             <p>{asking === 'delete' ? 'Delete this entry for good?' : "Close without saving what you've written?"}</p>
             <button
               type="button"
-              className="entry-main-btn"
+              className="btn"
               onClick={asking === 'delete' ? deleteEntry : close}
             >
               {asking === 'delete' ? 'Delete entry' : "Don't save"}
             </button>
-            <button type="button" className="entry-link-btn" onClick={() => setAsking(null)}>
+            <button type="button" className="btn btn-secondary" onClick={() => setAsking(null)}>
               {asking === 'delete' ? 'Keep it' : 'Keep writing'}
             </button>
           </div>

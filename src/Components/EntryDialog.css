@@ -228,10 +228,6 @@ html:has(.entry-dialog[open]) {
     cursor: pointer;
 }
 
-.entry-photo-field u {
-    color: var(--lightgreen);
-    font-size: 15px;
-}
 
 .entry-photo-box {
     box-sizing: border-box;
@@ -284,39 +280,7 @@ label:hover .entry-photo-empty {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px 20px;
-}
-
-.entry-main-btn {
-    padding: 10px 17px;
-    border: none;
-    border-radius: 10px;
-    background-color: var(--medgreen);
-    color: var(--bkgd);
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size: 16px;
-    text-decoration: none;
-    transition: background-color .15s;
-}
-
-.entry-main-btn:hover {
-    background-color: var(--dark);
-}
-
-.entry-link-btn {
-    padding: 6px 0;
-    border: none;
-    background: none;
-    color: var(--lightgreen);
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size: 15px;
-    text-align: left;
-    text-decoration: underline;
-    transition: color .15s;
-}
-
-.entry-link-btn:hover {
-    color: var(--dark);
+    gap: 10px;
 }
 
 .entry-question {
@@ -325,7 +289,7 @@ label:hover .entry-photo-empty {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px 20px;
+    gap: 10px;
     margin-top: 20px;
     padding: 14px 0;
     border-top: 1px solid #cbbfa9;

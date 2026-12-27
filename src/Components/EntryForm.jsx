@@ -121,18 +121,18 @@ function EntryForm({ entry, plants, onChange, onSave, onCancel }) {
                 </div>
               )}
             </div>
-            {photo && <u>Change photo</u>}
+            {photo && <b className="btn btn-secondary btn-small">Change photo</b>}
           </label>
           {photo && (
-            <button type="button" className="entry-link-btn" onClick={() => update(setPhoto)(null)}>Remove photo</button>
+            <button type="button" className="btn btn-secondary btn-small" onClick={() => update(setPhoto)(null)}>Remove photo</button>
           )}
         </div>
       </div>
 
       <p className="entry-error" role="status">{message}</p>
       <div className="entry-actions">
-        <button type="submit" className="entry-main-btn" disabled={busy}>Save entry</button>
-        <button type="button" className="entry-link-btn" onClick={onCancel}>Cancel</button>
+        <button type="submit" className="btn" disabled={busy}>Save entry</button>
+        <button type="button" className="btn btn-secondary" onClick={onCancel}>Cancel</button>
       </div>
     </form>
   );

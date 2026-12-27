@@ -59,76 +59,6 @@ span {
     padding-left: 5%;
     padding-right: 5%;
 }
-#new-plant-btn{
-    color: var(--bkgd);
-    background-color: var(--medgreen);
-    border: none;
-    padding: 10px 17px;
-    font-size: 20px;
-    font-family: 'Times New Roman', Times, serif;
-    border-radius: 12px;
-    outline: solid 3px transparent;
-    transition: all .2s ease;
-}
-
-#new-plant-btn:hover{
-    background-color: var(--bkgd);
-    color: var(--medgreen);
-    outline-color: var(--medgreen);
-}
-
-
-
-#diary-link {
-    display: inline-block;
-    margin-left: 14px;
-    padding: 10px 17px;
-    border-radius: 12px;
-    outline: solid 3px var(--medgreen);
-    outline-offset: -3px;
-    color: var(--medgreen);
-    font-family: 'Times New Roman', Times, serif;
-    font-size: 20px;
-    text-decoration: none;
-    transition: all .2s ease;
-}
-
-#diary-link:hover {
-    background-color: var(--medgreen);
-    color: var(--bkgd);
-}
-
-footer {
-    width: 400px;
-    /* margin: auto; */
-    height: 175px;
-    position: fixed;
-    right: -50px;
-    bottom: 0px;
-    /* the box is much bigger than its button: let clicks through */
-    pointer-events: none;
-}
-
-footer a {
-    text-decoration: none;
-    color: var(--bkgd);
-    background-color: var(--dark);
-    border: none;
-    padding: 10px 17px;
-    font-size: 20px;
-    font-family: 'Times New Roman', Times, serif;
-    border-radius: 12px;
-    position: relative;
-    top: 100px;
-    pointer-events: auto;
-    outline: solid 3px transparent;
-    transition: all .2s ease;
-}
-footer a:hover{
-    color: var(--dark);
-    background-color:var(--bkgd);
-    outline-color: var(--dark);
-}
 
 @media (max-width: 680px){
     .garden h1{
@@ -138,4 +68,14 @@ footer a:hover{
         font-size: 15px;
         margin-top: 12px;
     }
+}
+
+#diary-link {
+    margin-left: 10px;
+}
+
+footer {
+    position: fixed;
+    right: 40px;
+    bottom: 36px;
 }

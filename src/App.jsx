@@ -15,8 +15,8 @@ function App() {
 
       <div id="home">
         <h1 id="title">Plant Portfolio</h1>
-        <NavLink id="first-garden-link" to='/garden' end>
-          Enter My Garden
+        <NavLink id="first-garden-link" className="btn btn-secondary" to='/garden' end>
+          Enter my garden
         </NavLink>
       </div>
     </div>
