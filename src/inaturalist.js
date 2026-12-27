@@ -19,6 +19,12 @@ export function isCultivar(scientificName) {
   return /['"‘“]/.test(scientificName || '');
 }
 
+// iNaturalist's own attribution text isn't always in English.
+function getCredit(photo) {
+  const license = photo.license_code.toUpperCase().replace('-', ' ');
+  return photo.attribution_name ? `${photo.attribution_name} (${license})` : photo.attribution;
+}
+
 async function getJson(url) {
   // fetch, not axios: the app's axios setup adds the Perenual key to requests.
   const response = await fetch(url);
@@ -46,12 +52,12 @@ async function lookUp(name) {
   }
 
   return photo
-    ? { url: photo.medium_url, credit: photo.attribution, link: `https://www.inaturalist.org/photos/${photo.id}` }
+    ? { url: photo.medium_url, credit: getCredit(photo), link: `https://www.inaturalist.org/photos/${photo.id}` }
     : null;
 }
 
 export function findPhoto(name) {
-  const storageKey = `photo-${clean(name)}`;
+  const storageKey = `inat-photo-${clean(name)}`;
   const saved = readStored(storageKey);
   if (saved) return Promise.resolve(saved.photo);
 
