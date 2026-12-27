@@ -6,11 +6,11 @@ import { Link } from 'react-router-dom';
 import { getCareFacts } from '../careFacts';
 import { formatDate } from '../dates';
 import { fetchDetails, getSavedDetails, hasFreeDetails } from '../perenual';
+import CardNotes from './CardNotes';
 import EntryPhoto from './EntryPhoto';
 import FitText from './FitText';
 import GravestoneIcon from './GravestoneIcon';
 import PencilIcon from './PencilIcon';
-import PinIcon from './PinIcon';
 import PlantPhoto from './PlantPhoto';
 import RatingIcons from './RatingIcons';
 
@@ -86,20 +86,10 @@ function PlantCard({ plant, diaryPhoto, latestEntry, diaryLoaded, handleKillPlan
 
         <small>{isDead ? dates : `Added ${dates}`}</small>
 
-        <div className={`card-notes ${plant.details && latestEntry ? 'card-notes-both' : ''}`}>
-          {plant.details && (
-            <div title="Pinned note">
-              <PinIcon />
-              <p>{plant.details}</p>
-            </div>
-          )}
-          {latestEntry && (
-            <div title="Latest diary entry">
-              <PencilIcon />
-              <p><b>{formatDate(latestEntry.date, { month: 'short', day: 'numeric' })}</b> {entryText}</p>
-            </div>
-          )}
-        </div>
+        <CardNotes
+          pinnedNote={plant.details}
+          entry={latestEntry && { text: entryText, date: latestEntry.date }}
+        />
 
         {loading && <small>Loading care info...</small>}
         {ratings.length > 0 && (

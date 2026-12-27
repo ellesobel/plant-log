@@ -3,7 +3,7 @@
     display: flex;
     flex-direction: column;
     width: 220px;
-    height: 322px;
+    height: 344px;
     border: none;
     text-align: left;
     color: var(--ink);
@@ -37,7 +37,7 @@
 .card-photo {
     display: block;
     width: 100%;
-    height: 228px;
+    height: 250px;
     object-fit: cover;
     background-color: var(--page);
 }
@@ -104,46 +104,63 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 7px;
     min-height: 0;
-    overflow-y: auto;
     font-size: var(--text-small);
     line-height: 1.35;
 }
 
-.card-notes > div {
-    display: flex;
-    flex-shrink: 0;
-    gap: 7px;
-}
-
-.card-notes svg {
-    flex-shrink: 0;
-    width: 13px;
-    height: 13px;
-    margin-top: 3px;
-    fill: var(--green-soft);
-}
-
 .card-notes p {
+    flex: 1;
     min-width: 0;
     overflow-wrap: anywhere;
 }
 
-.card-notes b {
-    color: var(--green);
+.card-pin {
+    display: flex;
+    gap: 7px;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
 }
 
-/* Keep both in view; the full text is on the details page. */
-.card-notes-both p {
+.card-pin::-webkit-scrollbar {
+    display: none;
+}
+
+/* The text fades out where there's more to scroll to. */
+.card-pin-long {
+    mask-image: linear-gradient(black calc(100% - 18px), transparent);
+}
+
+.card-pin-long p {
+    padding-bottom: 14px;
+}
+
+.card-pin svg {
+    flex-shrink: 0;
+    width: 13px;
+    height: 13px;
+    margin-top: 3px;
+}
+
+/* A small copy of the slips on the diary wall */
+.card-slip {
+    display: flex;
+    flex-shrink: 0;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 5px 9px 6px;
+    border-top: 3px solid var(--green-pale);
+    border-radius: var(--radius);
+    background-color: var(--photo-paper);
+    box-shadow: var(--shadow-paper);
+    rotate: -1deg;
+}
+
+.card-slip p {
     display: -webkit-box;
     overflow: hidden;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-}
-
-.card-notes-both:has(+ .card-ratings) p {
-    -webkit-line-clamp: 2;
 }
 
 .card-actions {
