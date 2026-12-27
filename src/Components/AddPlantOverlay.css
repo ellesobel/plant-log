@@ -4,7 +4,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.864);
+  background-color: var(--shade-page);
   display: flex;
   justify-content: center;
   z-index: 1000;
@@ -16,7 +16,7 @@
   top: 28px;
   right: 28px;
   z-index: 2;
-  color: var(--bkgd);
+  color: var(--page);
 }
 
 .search-box {
@@ -74,8 +74,8 @@ html:has(.overlay) {
 
 .search-message {
   margin-top: 90px;
-  color: var(--bkgd);
-  font-size: 26px;
+  color: var(--page);
+  font-size: var(--text-subheading);
   font-style: italic;
 }
 
@@ -93,10 +93,9 @@ html:has(.overlay) {
   width: 220px;
   padding: 11px 11px 0;
   border: none;
-  border-radius: 4px;
-  background-color: white;
-  color: var(--dark);
-  font-family: Georgia, 'Times New Roman', Times, serif;
+  border-radius: var(--radius);
+  background-color: var(--photo-paper);
+  color: var(--ink);
   text-align: left;
   transition: filter .12s, rotate .12s;
 }
@@ -110,7 +109,7 @@ html:has(.overlay) {
   width: 100%;
   height: 210px;
   object-fit: cover;
-  background-color: var(--bkgd);
+  background-color: var(--page);
 }
 
 .plant-result-caption {
@@ -123,14 +122,13 @@ html:has(.overlay) {
 }
 
 .plant-result-name {
-  color: var(--medgreen);
-  font-weight: normal;
+  color: var(--green);
   line-height: 1.15;
   text-transform: capitalize;
 }
 
 .plant-result i {
-  color: #6d6a55;
+  color: var(--ink-muted);
   line-height: 1.2;
 }
 
@@ -142,7 +140,7 @@ html:has(.overlay) {
 
 /* Only for people using the keyboard */
 .plant-result:focus-visible {
-  outline: 5px solid var(--lightgreen);
+  outline: 5px solid var(--green-soft);
 }
 
 /* ...and the others dim. */

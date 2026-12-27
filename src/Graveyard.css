@@ -1,10 +1,5 @@
 .graveyard h1 {
     padding: 40px 110px 24px 110px;
-    font-size: 38px;
-    font-weight: normal;
-    letter-spacing: 0.5px;
-    color: var(--medgreen);
-    font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
 .graveyard {
@@ -12,9 +7,3 @@
     width: 100%;
 }
 
-@media(max-width:500px) {
-    .graveyard h1 {
-        font-size: 30px;
-    }
-
-}

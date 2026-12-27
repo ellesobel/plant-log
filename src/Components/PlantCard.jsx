@@ -70,7 +70,7 @@ function PlantCard({ plant, diaryPhoto, latestEntry, diaryLoaded, handleKillPlan
           <PlantPhoto plant={{ ...plant, perenualUrl: plant.imageUrl }} className="card-photo" />
         )}
         <div className="card-caption">
-          <FitText as="h4" className="card-name" maxSize={19} minSize={13} maxHeight={44}>{plant.name}</FitText>
+          <FitText as="h4" className="card-name" maxSize={20} minSize={13} maxHeight={46}>{plant.name}</FitText>
           <small>{dates}</small>
         </div>
       </button>

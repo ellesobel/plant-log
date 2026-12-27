@@ -3,7 +3,7 @@
   display: flex;
   padding: 10px;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: none;
   color: inherit;
   transition: background-color .15s;
@@ -19,7 +19,7 @@
 }
 
 .close-button:hover {
-  background-color: rgba(150, 140, 115, .3);
+  background-color: var(--hover-veil);
 }
 
 .close-button:focus-visible {

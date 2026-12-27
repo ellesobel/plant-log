@@ -1,0 +1,101 @@
+/* The design system's values. Every color, corner, shadow, font and text size
+   in the app comes from here. */
+:root {
+  /* Greens */
+  --green: #1f5803;
+  --green-soft: #4d6a3b;
+  --green-pale: #b1c9a6;
+  --green-tint: #eef0de;
+  --green-tint-hover: #dde7cd;
+
+  /* Paper and ink */
+  --page: #f9efe3;
+  --paper: #fffaf2;
+  --photo-paper: #ffffff;
+  --ink: #112d04;
+  --ink-muted: #6d6a55;
+  --line: #e2d6c6;
+  --line-strong: #cbbfa9;
+
+  /* Meaning */
+  --water: #3f8fb5;
+  --sun: #e0a021;
+  --error: #9b2c1c;
+
+  /* Over photos, and behind pop-ups */
+  --shade-photo: rgba(0, 0, 0, .65);
+  --shade-page: rgba(0, 0, 0, .8);
+  --hover-veil: rgba(150, 140, 115, .3);
+
+  /* Search tag */
+  --kraft: #d9b283;
+  --kraft-light: #e0bd92;
+  --kraft-dark: #c99e6b;
+  --kraft-line: #b08551;
+  --kraft-ink: #33210c;
+  --kraft-ink-soft: #5f411d;
+  --twine: #f3e6cb;
+  --twine-shade: #c9b48c;
+
+  /* Corners: anything square-ish, and anything round */
+  --radius: 4px;
+  --radius-round: 999px;
+
+  /* Shadows: paper lying on the page, and the same paper pointed at */
+  --shadow-paper: 0 1px 2px rgba(60, 40, 10, .25), 0 8px 18px rgba(60, 40, 10, .16);
+  --shadow-paper-hover: 0 1px 3px rgba(60, 40, 10, .35), 0 8px 20px rgba(60, 40, 10, .3);
+
+  /* Type: one family, one weight */
+  --font: Georgia, 'Times New Roman', Times, serif;
+  --text-hero: 60px;
+  --text-title: 38px;
+  --text-heading: 30px;
+  --text-subheading: 20px;
+  --text-body: 16px;
+  --text-small: 14px;
+  --text-caption: 13px;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --text-hero: 46px;
+    --text-title: 30px;
+    --text-heading: 26px;
+  }
+}
+
+:root {
+  background-color: var(--page);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-body);
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* Hierarchy comes from size, color and italics, never from bold. */
+h1, h2, h3, h4, b, strong {
+  font-weight: normal;
+}
+
+/* Page titles */
+h1 {
+  color: var(--green);
+  font-size: var(--text-title);
+  letter-spacing: .5px;
+}
+
+/* Section titles */
+h3 {
+  color: var(--green);
+  font-size: var(--text-heading);
+}
+
+:focus-visible {
+  outline: 3px solid var(--green-soft);
+  outline-offset: 2px;
+}

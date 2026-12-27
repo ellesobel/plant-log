@@ -3,10 +3,9 @@
     width: min(760px, 100%);
     margin: auto; /* centered, but still scrolls when the screen is short */
     padding: 24px 32px 32px;
-    border-radius: 10px;
-    background-color: var(--bkgd);
-    color: var(--dark);
-    font-family: Georgia, 'Times New Roman', Times, serif;
+    border-radius: var(--radius);
+    background-color: var(--page);
+    color: var(--ink);
     text-align: left;
 }
 
@@ -15,7 +14,7 @@
     align-items: center;
     justify-content: space-between;
     margin: -8px -14px 0 0;
-    color: var(--medgreen);
+    color: var(--green);
 }
 
 .log-plant-columns {
@@ -29,9 +28,9 @@
     flex: 0 0 320px;
     align-self: center;
     padding: 13px 13px 44px;
-    border-radius: 3px;
-    background-color: white;
-    box-shadow: 0 1px 2px rgba(60, 40, 10, .25), 0 8px 18px rgba(60, 40, 10, .16);
+    border-radius: var(--radius);
+    background-color: var(--photo-paper);
+    box-shadow: var(--shadow-paper);
     rotate: -1.5deg;
 }
 
@@ -40,7 +39,7 @@
     width: 100%;
     height: 320px;
     object-fit: cover;
-    background-color: var(--bkgd);
+    background-color: var(--page);
 }
 
 .log-plant-fields {
@@ -52,20 +51,19 @@
 }
 
 .log-plant-fields h2 {
-    color: var(--medgreen);
-    font-weight: normal;
+    color: var(--green);
     line-height: 1.15;
     text-transform: capitalize;
 }
 
 .log-plant-fields i {
-    color: var(--lightgreen);
-    font-size: 16px;
+    color: var(--green-soft);
+    font-size: var(--text-body);
 }
 
 .log-plant-fields label {
-    color: var(--medgreen);
-    font-size: 17px;
+    color: var(--green);
+    font-size: var(--text-body);
 }
 
 .log-plant-fields input,
@@ -75,23 +73,17 @@
     width: 100%;
     margin-top: 7px;
     padding: 10px 12px;
-    border: 1px solid #cbbfa9;
-    border-radius: 8px;
-    background-color: #fffaf2;
-    color: var(--dark);
-    font-family: inherit;
-    font-size: 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background-color: var(--paper);
+    color: var(--ink);
+    font-size: var(--text-body);
     line-height: 1.45;
     resize: vertical;
 }
 
 .log-plant-fields input {
     width: 190px;
-}
-
-.log-plant-form :focus-visible {
-    outline: 3px solid var(--lightgreen);
-    outline-offset: 2px;
 }
 
 @media (max-width: 700px) {

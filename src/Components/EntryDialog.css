@@ -3,16 +3,15 @@
     max-height: calc(100dvh - 24px);
     margin: auto;
     border: none;
-    border-radius: 10px;
-    background-color: var(--bkgd);
-    color: var(--dark);
-    font-family: Georgia, 'Times New Roman', Times, serif;
+    border-radius: var(--radius);
+    background-color: var(--page);
+    color: var(--ink);
     text-align: left;
     overflow-y: auto;
 }
 
 .entry-dialog::backdrop {
-    background-color: rgba(0, 0, 0, .7);
+    background-color: var(--shade-page);
 }
 
 html:has(.entry-dialog[open]) {
@@ -25,10 +24,9 @@ html:has(.entry-dialog[open]) {
 
 .entry-dialog h2 {
     margin: 0;
-    color: var(--medgreen);
-    font-size: 30px;
+    color: var(--green);
+    font-size: var(--text-heading);
     font-style: normal;
-    font-weight: normal;
     text-transform: capitalize;
 }
 
@@ -37,8 +35,8 @@ html:has(.entry-dialog[open]) {
 }
 
 .entry-dialog small {
-    color: #6d6a55;
-    font-size: 15px;
+    color: var(--ink-muted);
+    font-size: var(--text-small);
 }
 
 /* Reading an entry */
@@ -59,8 +57,9 @@ html:has(.entry-dialog[open]) {
     align-self: flex-start;
     box-sizing: border-box;
     padding: 12px 12px 34px;
-    background-color: white;
-    box-shadow: 0 1px 2px rgba(60, 40, 10, .25), 0 8px 18px rgba(60, 40, 10, .16);
+    border-radius: var(--radius);
+    background-color: var(--photo-paper);
+    box-shadow: var(--shadow-paper);
 }
 
 .entry-view-photo img {
@@ -74,7 +73,7 @@ html:has(.entry-dialog[open]) {
     margin: 16px 0 24px;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
-    font-size: 17px;
+    font-size: var(--text-body);
     line-height: 1.5;
     cursor: text;
 }
@@ -92,8 +91,8 @@ html:has(.entry-dialog[open]) {
 
 .entry-form legend,
 .entry-form label {
-    color: var(--medgreen);
-    font-size: 17px;
+    color: var(--green);
+    font-size: var(--text-body);
 }
 
 .entry-plants {
@@ -107,8 +106,8 @@ html:has(.entry-dialog[open]) {
 .entry-plants label {
     position: relative;
     flex: 0 0 104px;
-    color: #6d6a55;
-    font-size: 14px;
+    color: var(--ink-muted);
+    font-size: var(--text-small);
     text-align: center;
     text-transform: capitalize;
     cursor: pointer;
@@ -127,28 +126,28 @@ html:has(.entry-dialog[open]) {
     width: 104px;
     height: 80px;
     margin-bottom: 6px;
-    border-radius: 6px;
+    border-radius: var(--radius);
     object-fit: cover;
-    background-color: #e2d6c6;
+    background-color: var(--line);
     outline: 3px solid transparent;
 }
 
 .entry-plants label:hover img {
-    outline-color: var(--palegreen);
+    outline-color: var(--green-pale);
 }
 
 .entry-plants label:has(:checked) {
-    color: var(--medgreen);
+    color: var(--green);
 }
 
 .entry-plants label:has(:checked) img {
-    outline-color: var(--medgreen);
+    outline-color: var(--green);
 }
 
 .entry-dialog :focus-visible,
 .entry-plants label:has(:focus-visible) img,
 .entry-photo-field label:has(:focus-visible) .entry-photo-box {
-    outline: 3px solid var(--lightgreen);
+    outline: 3px solid var(--green-soft);
     outline-offset: 2px;
 }
 
@@ -172,12 +171,11 @@ html:has(.entry-dialog[open]) {
     width: 100%;
     margin-top: 7px;
     padding: 10px 12px;
-    border: 1px solid #cbbfa9;
-    border-radius: 8px;
-    background-color: #fffaf2;
-    color: var(--dark);
-    font-family: inherit;
-    font-size: 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background-color: var(--paper);
+    color: var(--ink);
+    font-size: var(--text-body);
     line-height: 1.45;
     resize: vertical;
 }
@@ -192,7 +190,7 @@ html:has(.entry-dialog[open]) {
     align-items: baseline;
     align-self: flex-start;
     gap: 9px;
-    font-size: 16px;
+    font-size: var(--text-body);
     cursor: pointer;
 }
 
@@ -202,7 +200,7 @@ html:has(.entry-dialog[open]) {
     height: 16px;
     margin: 0;
     translate: 0 2px;
-    accent-color: var(--medgreen);
+    accent-color: var(--green);
     cursor: pointer;
 }
 
@@ -228,14 +226,14 @@ html:has(.entry-dialog[open]) {
     cursor: pointer;
 }
 
-
 .entry-photo-box {
     box-sizing: border-box;
     height: 210px;
     margin: 0 0 8px;
     padding: 9px 9px 26px;
-    background-color: white;
-    box-shadow: 0 1px 2px rgba(60, 40, 10, .25), 0 6px 14px rgba(60, 40, 10, .16);
+    border-radius: var(--radius);
+    background-color: var(--photo-paper);
+    box-shadow: var(--shadow-paper);
 }
 
 .entry-photo-box img,
@@ -251,7 +249,7 @@ html:has(.entry-dialog[open]) {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--bkgd);
+    background-color: var(--page);
     transition: background-color .15s;
 }
 
@@ -259,21 +257,21 @@ html:has(.entry-dialog[open]) {
     width: 44px;
     height: 44px;
     fill: none;
-    stroke: var(--lightgreen);
+    stroke: var(--green-soft);
     stroke-width: 1.5;
     stroke-linejoin: round;
 }
 
 label:hover .entry-photo-empty {
-    background-color: #e8ead6;
+    background-color: var(--green-tint);
 }
 
 /* Shared */
 .entry-error {
     min-height: 22px;
     margin: 12px 0 8px;
-    color: #9b2c1c;
-    font-size: 15px;
+    color: var(--error);
+    font-size: var(--text-small);
 }
 
 .entry-actions {
@@ -292,8 +290,8 @@ label:hover .entry-photo-empty {
     gap: 10px;
     margin-top: 20px;
     padding: 14px 0;
-    border-top: 1px solid #cbbfa9;
-    background-color: var(--bkgd);
+    border-top: 1px solid var(--line-strong);
+    background-color: var(--page);
 }
 
 @media (max-width: 640px) {

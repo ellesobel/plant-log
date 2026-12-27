@@ -29,10 +29,10 @@
     max-width: 100%;
     box-sizing: border-box;
     padding: 5px 10px;
-    border-top-right-radius: 8px;
-    background-color: rgba(0, 0, 0, 0.6);
-    color: var(--bkgd);
-    font-size: 12px;
+    border-top-right-radius: var(--radius);
+    background-color: var(--shade-photo);
+    color: var(--page);
+    font-size: var(--text-caption);
     text-align: left;
 }
 
@@ -42,28 +42,20 @@
 
 .plant-page h1 {
     margin: 20px 20px 6px 20px;
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size: 42px;
-    font-weight: normal;
-    letter-spacing: 0.5px;
-    color: var(--medgreen);
     text-transform: capitalize;
 }
 
 .plant-page h2 {
-    font-size: 19px;
-    font-weight: normal;
-    color: var(--lightgreen);
+    font-size: var(--text-subheading);
+    color: var(--green-soft);
     text-transform: capitalize;
     font-style: italic;
 }
 
 .plant-page .description {
     margin-right: 10%;
-    text-align: justify;
-    text-indent: 50px;
-    font-size: 20px;
-    line-height: 27px;
+    text-align: left;
+    line-height: 1.6;
 }
 
 .words-for-plants {
@@ -86,7 +78,6 @@
 
 .words-for-plants h3 {
     text-align: left;
-    font-size: 30px;
     margin-bottom: 10px;
 }
 

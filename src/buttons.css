@@ -3,13 +3,11 @@
   display: inline-block;
   box-sizing: border-box;
   padding: 9px 16px;
-  border: 1.5px solid var(--medgreen);
-  border-radius: 4px;
+  border: 1.5px solid var(--green);
+  border-radius: var(--radius);
   background: none;
-  color: var(--medgreen);
-  font-family: Georgia, 'Times New Roman', Times, serif;
-  font-size: 16px;
-  font-weight: normal;
+  color: var(--green);
+  font-size: var(--text-body);
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
@@ -20,28 +18,23 @@
 }
 
 .btn:hover {
-  background-color: var(--medgreen);
-  color: var(--bkgd);
-}
-
-.btn:focus-visible {
-  outline: 3px solid var(--lightgreen);
-  outline-offset: 2px;
+  background-color: var(--green);
+  color: var(--page);
 }
 
 /* Same shape, softer: a pale green box that never turns solid. */
 .btn-secondary {
-  border-color: #a9bf98;
-  background-color: #eef0de;
+  border-color: var(--green-pale);
+  background-color: var(--green-tint);
 }
 
 .btn-secondary:hover {
-  border-color: var(--medgreen);
-  background-color: #dde7cd;
-  color: var(--medgreen);
+  border-color: var(--green);
+  background-color: var(--green-tint-hover);
+  color: var(--green);
 }
 
 .btn-small {
   padding: 6px 11px;
-  font-size: 14px;
+  font-size: var(--text-small);
 }

@@ -7,10 +7,10 @@
   width: 32px;
   height: 32px;
   overflow: visible;
-  color: #e2d6c6;
+  color: var(--line);
   fill: currentColor;
 }
 
-.rating-drop .filled { color: #3f8fb5; }
-.rating-sun .filled { color: #e0a021; }
-.rating-trowel .filled { color: var(--medgreen); }
+.rating-drop .filled { color: var(--water); }
+.rating-sun .filled { color: var(--sun); }
+.rating-trowel .filled { color: var(--green); }

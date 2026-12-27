@@ -1,15 +1,11 @@
 /* A brown paper tag, like the ones tied to plants at a nursery */
 #search-container {
-  --paper: #d9b283;
-  --ink: #33210c;
-
   position: fixed;
   top: 54px;
   left: 50%;
   z-index: 1;
   width: min(580px, calc(100vw - 48px));
-  color: var(--ink);
-  font-family: Georgia, 'Times New Roman', Times, serif;
+  color: var(--kraft-ink);
   transform: translateX(-50%);
   animation: pull-down .28s cubic-bezier(.2, 0, 0, 1);
 }
@@ -27,13 +23,13 @@
   align-items: center;
   height: 66px;
   padding-left: 62px;
-  background-color: var(--paper);
+  background-color: var(--kraft);
   clip-path: polygon(24px 0, 100% 0, 100% 100%, 24px 100%, 0 44px, 0 22px);
   transition: background-color .15s;
 }
 
 .kraft-tag:focus-within {
-  background-color: #e0bd92;
+  background-color: var(--kraft-light);
 }
 
 .tag-hole {
@@ -42,9 +38,9 @@
   left: 24px;
   width: 18px;
   height: 18px;
-  border-radius: 50%;
-  background-color: #232220;
-  box-shadow: 0 0 0 5px #f1dfc3;
+  border-radius: var(--radius-round);
+  background-color: #32302d; /* the page under --shade-page */
+  box-shadow: 0 0 0 5px var(--twine);
 }
 
 /* Lined up so the ends of the string meet in the hole */
@@ -55,7 +51,7 @@
   width: 80px;
   height: 180px;
   fill: none;
-  stroke: #f3e6cb;
+  stroke: var(--twine);
   stroke-width: 3;
   stroke-linecap: round;
   pointer-events: none;
@@ -66,7 +62,7 @@
 }
 
 .twine-back {
-  stroke: #c9b48c;
+  stroke: var(--twine-shade);
 }
 
 #search-form {
@@ -76,12 +72,11 @@
   border: none;
   background: none;
   color: inherit;
-  font-family: inherit;
-  font-size: 22px;
+  font-size: var(--text-subheading);
 }
 
 #search-form::placeholder {
-  color: #5f411d;
+  color: var(--kraft-ink-soft);
   opacity: 1;
 }
 
@@ -102,14 +97,14 @@
 #search-btn:hover,
 #search-btn:focus-visible {
   outline: none;
-  background-color: #c99e6b;
+  background-color: var(--kraft-dark);
 }
 
 #search-btn svg {
   width: 25px;
   height: 25px;
   fill: none;
-  stroke: var(--ink);
+  stroke: var(--kraft-ink);
   stroke-width: 2.2;
   stroke-linecap: round;
 }
@@ -122,9 +117,10 @@
   left: 24px;
   margin-top: 8px;
   padding: 5px 0;
-  background-color: var(--paper);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
-  font-size: 18px;
+  background-color: var(--kraft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-paper-hover);
+  font-size: var(--text-body);
   list-style: none;
   text-align: left;
 }
@@ -135,13 +131,22 @@
   cursor: pointer;
 }
 
+/* What you typed is lighter than the rest of the name. */
+#search-suggestions li {
+  color: var(--kraft-ink-soft);
+}
+
+#search-suggestions b {
+  color: var(--kraft-ink);
+}
+
 #search-suggestions li + li {
-  border-top: 1px dashed #b08551;
+  border-top: 1px dashed var(--kraft-line);
 }
 
 #search-suggestions li:hover,
 #search-suggestions li[aria-selected="true"] {
-  background-color: #c99e6b;
+  background-color: var(--kraft-dark);
 }
 
 /* On phones the tag hangs below the close button. */
@@ -151,7 +156,7 @@
   }
 
   #search-form {
-    font-size: 19px;
+    font-size: var(--text-subheading);
   }
 
   #search-btn {

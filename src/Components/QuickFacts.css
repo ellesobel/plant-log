@@ -16,33 +16,45 @@
 }
 
 .rating .rating-label {
-  position: static;
-  color: var(--dark);
-  font-size: 20px;
-  font-weight: bold;
+  color: var(--green);
+  font-size: var(--text-subheading);
   line-height: 32px;
 }
 
 .rating-text {
   margin-top: 4px;
-  color: #4d6a3b;
-  font-size: 17px;
+  color: var(--green-soft);
+  font-size: var(--text-body);
   font-style: italic;
 }
 
 .fact-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   list-style: none;
 }
 
+/* Little kraft tags, like the search bar */
 .fact-tags li {
-  padding: 6px 13px;
-  border-radius: 20px;
-  background-color: var(--medgreen);
-  color: var(--bkgd);
-  font-size: 16px;
+  position: relative;
+  padding: 7px 16px 7px 32px;
+  background-color: var(--kraft);
+  color: var(--kraft-ink);
+  font-size: var(--text-body);
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 68%, 0 32%);
+}
+
+.fact-tags li::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 4px);
+  left: 13px;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background-color: var(--page);
+  box-shadow: 0 0 0 1.5px var(--kraft-line);
 }
 
 .fact-tags li::first-letter {

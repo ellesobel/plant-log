@@ -2,7 +2,7 @@
     box-sizing: border-box;
     width: 90%;
     padding-top: 24px;
-    border-top: 1px solid #e2d6c6;
+    border-top: 1px solid var(--line);
     text-align: left;
 }
 

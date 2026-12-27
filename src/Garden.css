@@ -8,11 +8,11 @@
 }
 
 .home-btn:hover {
-    filter: drop-shadow(5px 5px 5px rgb(65, 61, 61));
+    filter: drop-shadow(0 2px 4px rgba(60, 40, 10, .35));
 }
-span {
+.home-letter {
     position: absolute;
-    color: var(--lightgreen);
+    color: var(--green-soft);
     left: 0px;
     font-size: 25px;
     z-index: 1000;
@@ -44,30 +44,14 @@ span {
 
 .garden h1 {
     padding: 40px 110px 8px 110px;
-    font-size: 38px;
-    font-weight: normal;
-    letter-spacing: 0.5px;
-    color: var(--medgreen);
-    font-family: Georgia, 'Times New Roman', Times, serif;
 }
 #slogan{
     margin-bottom: 28px;
-    font-size: 17px;
-    font-weight: normal;
+    font-size: var(--text-body);
     font-style: italic;
-    color: var(--lightgreen);
+    color: var(--green-soft);
     padding-left: 5%;
     padding-right: 5%;
-}
-
-@media (max-width: 680px){
-    .garden h1{
-        font-size: 30px;
-    }
-    #slogan{
-        font-size: 15px;
-        margin-top: 12px;
-    }
 }
 
 #diary-link {

@@ -5,10 +5,10 @@ function HomeLink() {
     <nav>
       <NavLink to="/" end>
         <img className="home-btn" src="https://gallery.yopriceville.com/downloadfullsize/send/26155" alt="leaf"></img>
-        <span id="letter-h">H</span>
-        <span id="letter-o">O</span>
-        <span id="letter-m">M</span>
-        <span id="letter-e">E</span>
+        <span className="home-letter" id="letter-h">H</span>
+        <span className="home-letter" id="letter-o">O</span>
+        <span className="home-letter" id="letter-m">M</span>
+        <span className="home-letter" id="letter-e">E</span>
       </NavLink>
     </nav>
   );
