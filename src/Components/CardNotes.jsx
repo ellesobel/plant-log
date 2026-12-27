@@ -3,7 +3,9 @@ import { useLayoutEffect, useRef } from 'react';
 import { formatDate } from '../dates';
 import PinIcon from './PinIcon';
 
-const GAP = 9;
+// Space above the slip for its tape, under a pinned note or right under the date.
+const GAP = 14;
+const GAP_ALONE = 6;
 const MOST_LINES = 8;
 
 // The notes on the back of a card. The pinned note is never shortened: the slip
@@ -17,8 +19,8 @@ function CardNotes({ pinnedNote, entry }) {
 
   // Runs after every render, because the care ratings change how much room there is.
   useLayoutEffect(() => {
-    const pinHeight = pin.current ? pin.current.scrollHeight : 0;
-    const room = box.current.clientHeight - (pinHeight && slip.current ? pinHeight + GAP : pinHeight);
+    const above = pin.current ? pin.current.scrollHeight + GAP : GAP_ALONE;
+    const room = box.current.clientHeight - above;
 
     if (slip.current) {
       let lines = MOST_LINES;
@@ -31,7 +33,7 @@ function CardNotes({ pinnedNote, entry }) {
   });
 
   return (
-    <div className="card-notes" ref={box} style={{ gap: GAP }}>
+    <div className="card-notes" ref={box}>
       {pinnedNote && (
         <div className="card-pin" title="Pinned note" ref={pin}>
           <PinIcon />
@@ -39,7 +41,7 @@ function CardNotes({ pinnedNote, entry }) {
         </div>
       )}
       {entry && (
-        <div className="card-slip" title="Latest diary entry" ref={slip}>
+        <div className="card-slip" title="Latest diary entry" ref={slip} style={{ marginTop: pinnedNote ? GAP : GAP_ALONE }}>
           <p ref={slipText}>{entry.text}</p>
           <small>{formatDate(entry.date, { month: 'short', day: 'numeric' })}</small>
         </div>

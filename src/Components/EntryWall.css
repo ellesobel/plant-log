@@ -32,7 +32,6 @@
 
 .entry-paper {
     padding: 14px;
-    border-top: 4px solid var(--green-pale);
     background-color: var(--paper);
 }
 

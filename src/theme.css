@@ -27,13 +27,14 @@
   --shade-page: rgba(0, 0, 0, .8);
   --hover-veil: rgba(150, 140, 115, .3);
 
-  /* Search tag */
+  /* Tags, tape and string */
   --kraft: #d9b283;
   --kraft-light: #e0bd92;
   --kraft-dark: #c99e6b;
   --kraft-line: #b08551;
   --kraft-ink: #33210c;
   --kraft-ink-soft: #5f411d;
+  --tape: rgba(222, 196, 148, .7);
   --twine: #f3e6cb;
   --twine-shade: #c9b48c;
 
