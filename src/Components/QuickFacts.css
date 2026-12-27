@@ -1,0 +1,67 @@
+.quick-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.words-for-plants .quick-facts h3 {
+  margin-bottom: 0;
+}
+
+.rating {
+  display: grid;
+  grid-template-columns: 135px auto;
+  align-items: start;
+}
+
+.rating .rating-label {
+  position: static;
+  color: var(--dark);
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 32px;
+}
+
+.rating-icons {
+  display: flex;
+  gap: 6px;
+}
+
+.rating-icons svg {
+  width: 32px;
+  height: 32px;
+  overflow: visible;
+  color: #e2d6c6;
+  fill: currentColor;
+}
+
+.rating-drop .filled { color: #3f8fb5; }
+.rating-sun .filled { color: #e0a021; }
+.rating-trowel .filled { color: var(--medgreen); }
+
+.rating-text {
+  margin-top: 4px;
+  color: #4d6a3b;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.fact-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.fact-tags li {
+  padding: 6px 13px;
+  border-radius: 20px;
+  background-color: var(--medgreen);
+  color: var(--bkgd);
+  font-size: 16px;
+}
+
+.fact-tags li::first-letter {
+  text-transform: uppercase;
+}

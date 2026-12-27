@@ -14,7 +14,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 input[type="text"],
 textarea,
 .description,
-.plant-info p,
+.rating-text,
 #plant-name,
 #plant-scientific-name {
   cursor: text;

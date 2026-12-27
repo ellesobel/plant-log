@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 
 
+import QuickFacts from './Components/QuickFacts';
 import './PlantPage.css'
 import { fetchDetails, getCachedDetails, hasPhoto, isExpired } from './plantDetails';
 import backupImage from './assets/no_plant_pic.gif';
@@ -52,27 +53,7 @@ function PlantPage() {
                 <div className='words-for-plants'>
                     <p className="description">{plantData.description}</p>
 
-                    <div className="plant-info">
-
-                        <h3>Quick Facts:</h3>
-                        {plantData.watering && plantData.watering.length > 0 && (
-                            <p><strong>Watering:</strong> {plantData.watering}</p>
-                        )}
-                        {plantData.sunlight && plantData.sunlight.length > 0 && (
-                            <p><strong>Sunlight:</strong> {plantData.sunlight.join(', ')}</p>
-                        )}                        {plantData.maintenance && plantData.maintenance.length > 0 && (
-                            <p><strong>Maintenance:</strong> {plantData.maintenance}</p>
-                        )}
-                        {plantData.attracts && plantData.attracts.length > 0 && (
-                            <p><strong>Attracts:</strong> {plantData.attracts.join(', ')}</p>
-                        )}
-                        {plantData.type && plantData.type.length > 0 && (
-                            <p><strong>Plant Type:</strong> {plantData.type}</p>
-                        )}
-
-
-                    </div>
-
+                    <QuickFacts plant={plantData} />
                 </div>
                 <div id="back-garden-btn">
                     <NavLink to="/garden" id="back-garden-link" end> Return to Garden </NavLink>
