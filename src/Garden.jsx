@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import PlantDeck from './Components/PlantDeck';
+import { getToday } from './today';
 import AddPlantOverlay from './Components/AddPlantOverlay';
 import { NavLink } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
@@ -38,12 +39,7 @@ function Garden() {
   };
 
   const handleKillPlant = (plantToKill) => {
-    const today = new Date().toISOString().split("T")[0];
-
-    const updatedPlant = {
-      ...plantToKill,
-      date: `${plantToKill.date}-${today}`,
-    };
+    const deadPlant = { ...plantToKill, deathDate: getToday() };
 
     setPlants(prev => {
       const updatedPlants = prev.filter(p => p !== plantToKill);
@@ -52,7 +48,7 @@ function Garden() {
     });
 
     setDeadPlants(prev => {
-      const updatedDeadPlants = [...prev, plantToKill];
+      const updatedDeadPlants = [...prev, deadPlant];
       localStorage.setItem('deadPlants', JSON.stringify(updatedDeadPlants));
       return updatedDeadPlants;
     });

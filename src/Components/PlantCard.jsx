@@ -17,6 +17,15 @@ function formatDate(date) {
     .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
+// "Apr 23 - Dec 27, 2026", with both years if they're different.
+// Plants buried before death dates were saved only have the first date.
+function formatLifespan(date, deathDate) {
+  if (!date || !deathDate) return formatDate(date || deathDate);
+  const start = formatDate(date);
+  const sameYear = date.slice(0, 4) === deathDate.slice(0, 4);
+  return `${sameYear ? start.split(',')[0] : start} – ${formatDate(deathDate)}`;
+}
+
 function PlantCard({ plant, handleKillPlant, isDead = false }) {
   const [flipped, setFlipped] = useState(false);
   const [details, setDetails] = useState(() => getSavedDetails(plant.id));
@@ -26,7 +35,7 @@ function PlantCard({ plant, handleKillPlant, isDead = false }) {
     setFlipped(!flipped);
 
     // Look up care info the first time the back is shown. It's saved after that.
-    if (!flipped && !details && !loading && hasFreeDetails(plant.id)) {
+    if (!isDead && !flipped && !details && !loading && hasFreeDetails(plant.id)) {
       setLoading(true);
       fetchDetails(plant.id)
         .then(setDetails)
@@ -46,11 +55,12 @@ function PlantCard({ plant, handleKillPlant, isDead = false }) {
   };
 
   const { water, sun, maintenance } = getCareFacts(details || {});
-  const ratings = [
+  const ratings = isDead ? [] : [
     { label: 'Water', icon: 'drop', fact: water },
     { label: 'Sun', icon: 'sun', fact: sun },
     { label: 'Care', icon: 'trowel', fact: maintenance },
   ].filter(({ fact }) => fact);
+  const dates = isDead ? formatLifespan(plant.date, plant.deathDate) : formatDate(plant.date);
   const scientificName = plant.scientificName || details?.scientific_name?.[0];
 
   return (
@@ -59,7 +69,7 @@ function PlantCard({ plant, handleKillPlant, isDead = false }) {
         <PlantPhoto plant={{ ...plant, perenualUrl: plant.imageUrl }} className="card-photo" />
         <div className="card-caption">
           <FitText as="h4" className="card-name" maxSize={19} minSize={13} maxHeight={44}>{plant.name}</FitText>
-          <small>{formatDate(plant.date)}</small>
+          <small>{dates}</small>
         </div>
       </button>
 
@@ -70,7 +80,7 @@ function PlantCard({ plant, handleKillPlant, isDead = false }) {
           {scientificName && <i>{scientificName}</i>}
         </button>
 
-        <small>Added {formatDate(plant.date)}</small>
+        <small>{isDead ? dates : `Added ${dates}`}</small>
 
         <p className="card-notes">{plant.details}</p>
 

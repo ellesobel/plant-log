@@ -1,3 +1,4 @@
+import { getToday } from '../today';
 import { useState, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import LogPlantForm from './LogPlantForm';
@@ -12,7 +13,7 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [searchResults, setSearchResults] = useState([]);
   const [selectedPlant, setSelectedPlant] = useState(null);
-  const [date, setDate] = useState(new Date().toISOString().substr(0, 10)); // today's date
+  const [date, setDate] = useState(getToday); // today's date
   const [notes, setNotes] = useState('');
 
   const [message, setMessage] = useState('');
