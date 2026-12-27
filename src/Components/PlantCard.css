@@ -153,7 +153,7 @@
     border-top: 3px solid var(--green-pale);
     border-radius: var(--radius);
     background-color: var(--photo-paper);
-    box-shadow: var(--shadow-paper);
+    box-shadow: var(--shadow-flat);
     rotate: -1deg;
 }
 
