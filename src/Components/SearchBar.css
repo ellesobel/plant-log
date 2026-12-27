@@ -147,6 +147,7 @@
 #search-suggestions li:hover,
 #search-suggestions li[aria-selected="true"] {
   background-color: var(--kraft-dark);
+  color: var(--kraft-ink);
 }
 
 /* On phones the tag hangs below the close button. */
