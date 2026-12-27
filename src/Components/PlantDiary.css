@@ -1,0 +1,26 @@
+.plant-diary {
+    box-sizing: border-box;
+    width: 90%;
+    padding-top: 24px;
+    border-top: 1px solid #e2d6c6;
+    text-align: left;
+}
+
+.plant-diary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.plant-diary .plant-diary-top h3 {
+    margin: 0;
+}
+
+.plant-diary .entry {
+    width: 184px;
+}
+
+.plant-diary .entry-photo {
+    height: 168px;
+}

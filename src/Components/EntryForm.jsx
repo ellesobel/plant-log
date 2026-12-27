@@ -1,0 +1,124 @@
+import { useState } from 'react';
+
+import { getToday } from '../dates';
+import { shrinkPhoto } from '../diary';
+import EntryPhoto from './EntryPhoto';
+import PlantPhoto from './PlantPhoto';
+
+function EntryForm({ entry, plants, onChange, onSave, onCancel }) {
+  const [plantUid, setPlantUid] = useState(entry.plantUid || '');
+  const [date, setDate] = useState(entry.date || getToday);
+  const [note, setNote] = useState(entry.note || '');
+  const [photo, setPhoto] = useState(entry.photo || null);
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  // Dead plants only show up if the entry is already about one.
+  const choices = plants.filter((plant) => !plant.isDead || plant.uid === entry.plantUid);
+
+  const update = (setter) => (value) => {
+    setter(value);
+    setMessage('');
+    onChange();
+  };
+
+  const choosePhoto = async (e) => {
+    const file = e.target.files[0];
+    e.target.value = ''; // so the same file can be picked again
+    if (!file) return;
+    setBusy(true);
+    try {
+      update(setPhoto)(await shrinkPhoto(file));
+    } catch (error) {
+      console.error('Could not read the photo:', error);
+      setMessage("That photo couldn't be opened. Try a JPG or PNG.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    const plant = plants.find(({ uid }) => uid === plantUid);
+    if (!plant && plantUid !== entry.plantUid) return setMessage('Pick a plant first.');
+    if (!plantUid) return setMessage('Pick a plant first.');
+    if (!note.trim() && !photo) return setMessage('Add a note or a photo first.');
+
+    setBusy(true);
+    try {
+      await onSave({
+        ...entry,
+        plantUid,
+        plantName: plant?.name || entry.plantName,
+        date,
+        note: note.trim(),
+        photo,
+      });
+    } catch (error) {
+      console.error('Could not save the entry:', error);
+      setMessage("Couldn't save this entry. Your browser may be out of space.");
+      setBusy(false);
+    }
+  };
+
+  return (
+    <form className="entry-form" onSubmit={submit}>
+      <h2>{entry.id ? 'Edit entry' : 'New entry'}</h2>
+
+      <fieldset>
+        <legend>Plant</legend>
+        <div className="entry-plants">
+          {choices.map((plant) => (
+            <label key={plant.uid}>
+              <input
+                type="radio"
+                name="plant"
+                value={plant.uid}
+                checked={plant.uid === plantUid}
+                onChange={() => update(setPlantUid)(plant.uid)}
+              />
+              <PlantPhoto plant={{ ...plant, perenualUrl: plant.imageUrl }} alt="" renew={false} />
+              {plant.name}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="entry-fields">
+        <div className="entry-text">
+          <label>
+            Day
+            <input type="date" required value={date} max={getToday()} onChange={(e) => update(setDate)(e.target.value)} />
+          </label>
+          <label>
+            Note
+            <textarea rows="7" value={note} onChange={(e) => update(setNote)(e.target.value)} />
+          </label>
+        </div>
+
+        <div className="entry-photo-field">
+          <label>
+            {photo ? 'Photo' : 'Photo (optional)'}
+            <input type="file" accept="image/*" onChange={choosePhoto} />
+            <div className="entry-photo-box">
+              {photo ? <EntryPhoto photo={photo} alt="Your photo" /> : <p>{busy ? 'Opening photo...' : 'Add a photo'}</p>}
+            </div>
+            {photo && <u>Change photo</u>}
+          </label>
+          {photo && (
+            <button type="button" className="entry-link-btn" onClick={() => update(setPhoto)(null)}>Remove photo</button>
+          )}
+        </div>
+      </div>
+
+      <p className="entry-error" role="status">{message}</p>
+      <div className="entry-actions">
+        <button type="submit" className="entry-main-btn" disabled={busy}>Save entry</button>
+        <button type="button" className="entry-link-btn" onClick={onCancel}>Cancel</button>
+      </div>
+    </form>
+  );
+}
+
+export default EntryForm;

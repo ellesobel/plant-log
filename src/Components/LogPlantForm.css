@@ -66,7 +66,7 @@
     color: var(--bkgd);
 }
 
-label {
+.log-plant-form label {
     font-size: 25px;
     color: var(--bkgd);
     display: flex;
@@ -114,7 +114,7 @@ label {
         margin-bottom: -5vw;
     }
 
-    label {
+    .log-plant-form label {
         flex-direction: row;
     }
 

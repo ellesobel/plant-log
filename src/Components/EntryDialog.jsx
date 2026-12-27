@@ -1,0 +1,111 @@
+import './EntryDialog.css';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+
+import { formatDate } from '../dates';
+import EntryForm from './EntryForm';
+import EntryPhoto from './EntryPhoto';
+
+const LONG_DATE = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' };
+
+// open: { entry } to read one, { entry, editing: true } to write or change one.
+function EntryDialog({ open, setOpen, plants, save, remove }) {
+  const dialog = useRef(null);
+  const [asking, setAsking] = useState(null); // 'delete' or 'discard'
+  const [error, setError] = useState('');
+  const changed = useRef(false);
+
+  const { entry, editing } = open;
+  const plant = plants.find(({ uid }) => uid === entry.plantUid);
+  const close = () => setOpen(null);
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element.open) element.showModal();
+    return () => element.close();
+  }, []);
+
+  // Don't lose a half-written entry to a stray click or Escape.
+  const tryToClose = () => {
+    if (editing && changed.current) setAsking('discard');
+    else close();
+  };
+
+  const deleteEntry = async () => {
+    try {
+      await remove(entry.id);
+      close();
+    } catch (err) {
+      console.error('Could not delete the entry:', err);
+      setError("Couldn't delete this entry. Please try again.");
+    }
+  };
+
+  return (
+    <dialog
+      ref={dialog}
+      className="entry-dialog"
+      aria-label={editing ? 'Write a diary entry' : `Diary entry for ${entry.plantName}`}
+      onCancel={(e) => {
+        if (e.target !== dialog.current) return; // the file picker was cancelled
+        e.preventDefault();
+        tryToClose();
+      }}
+      onMouseDown={(e) => { if (e.target === dialog.current) tryToClose(); }}
+    >
+      <div className="entry-dialog-content">
+        {editing ? (
+          <EntryForm
+            entry={entry}
+            plants={plants}
+            onChange={() => { changed.current = true; }}
+            onSave={async (newEntry) => { await save(newEntry); close(); }}
+            onCancel={tryToClose}
+          />
+        ) : (
+          <article className="entry-view">
+            {entry.photo && (
+              <div className="entry-view-photo">
+                <EntryPhoto photo={entry.photo} alt={`${entry.plantName} on ${formatDate(entry.date)}`} />
+              </div>
+            )}
+            <div>
+              <h2>{entry.plantName}</h2>
+              <small>{formatDate(entry.date, LONG_DATE)}</small>
+              {entry.note && <p>{entry.note}</p>}
+              <div className="entry-actions">
+                <button type="button" className="entry-main-btn" onClick={() => setOpen({ entry, editing: true })}>Edit</button>
+                <button type="button" className="entry-link-btn" onClick={() => setAsking('delete')}>Delete</button>
+                {plant && (
+                  <Link to={`/plants/${plant.id}`} state={{ plant }} className="entry-link-btn" onClick={close}>
+                    Plant details
+                  </Link>
+                )}
+                <button type="button" className="entry-link-btn" onClick={close}>Close</button>
+              </div>
+            </div>
+          </article>
+        )}
+
+        {asking && (
+          <div className="entry-question" role="alert">
+            <p>{asking === 'delete' ? 'Delete this entry for good?' : "Close without saving what you've written?"}</p>
+            <button
+              type="button"
+              className="entry-main-btn"
+              onClick={asking === 'delete' ? deleteEntry : close}
+            >
+              {asking === 'delete' ? 'Delete entry' : "Don't save"}
+            </button>
+            <button type="button" className="entry-link-btn" onClick={() => setAsking(null)}>
+              {asking === 'delete' ? 'Keep it' : 'Keep writing'}
+            </button>
+          </div>
+        )}
+        {error && <p className="entry-error" role="alert">{error}</p>}
+      </div>
+    </dialog>
+  );
+}
+
+export default EntryDialog;

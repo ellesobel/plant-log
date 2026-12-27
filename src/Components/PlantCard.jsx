@@ -4,18 +4,12 @@ import ReactCardFlip from 'react-card-flip';
 import { Link } from 'react-router-dom';
 
 import { getCareFacts } from '../careFacts';
+import { formatDate } from '../dates';
 import { fetchDetails, getSavedDetails, hasFreeDetails } from '../perenual';
+import EntryPhoto from './EntryPhoto';
 import FitText from './FitText';
 import PlantPhoto from './PlantPhoto';
 import RatingIcons from './RatingIcons';
-
-// "2026-12-27" -> "Dec 27, 2026"
-function formatDate(date) {
-  const [year, month, day] = (date || '').split('-').map(Number);
-  if (!year || !month || !day) return date;
-  return new Date(year, month - 1, day)
-    .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
 
 // "Apr 23 - Dec 27, 2026", with both years if they're different.
 // Plants buried before death dates were saved only have the first date.
@@ -26,7 +20,8 @@ function formatLifespan(date, deathDate) {
   return `${sameYear ? start.split(',')[0] : start} – ${formatDate(deathDate)}`;
 }
 
-function PlantCard({ plant, handleKillPlant, isDead = false }) {
+// The front shows your latest diary photo of the plant, if there is one.
+function PlantCard({ plant, diaryPhoto, diaryLoaded, handleKillPlant, isDead = false }) {
   const [flipped, setFlipped] = useState(false);
   const [details, setDetails] = useState(() => getSavedDetails(plant.id));
   const [loading, setLoading] = useState(false);
@@ -66,7 +61,10 @@ function PlantCard({ plant, handleKillPlant, isDead = false }) {
   return (
     <ReactCardFlip isFlipped={flipped} flipDirection="horizontal">
       <button type="button" className="card card-front" onClick={flip} inert={flipped ? '' : undefined}>
-        <PlantPhoto plant={{ ...plant, perenualUrl: plant.imageUrl }} className="card-photo" />
+        {diaryPhoto && <EntryPhoto photo={diaryPhoto} alt={plant.name} className="card-photo" />}
+        {!diaryPhoto && diaryLoaded && (
+          <PlantPhoto plant={{ ...plant, perenualUrl: plant.imageUrl }} className="card-photo" />
+        )}
         <div className="card-caption">
           <FitText as="h4" className="card-name" maxSize={19} minSize={13} maxHeight={44}>{plant.name}</FitText>
           <small>{dates}</small>
@@ -106,18 +104,32 @@ function PlantCard({ plant, handleKillPlant, isDead = false }) {
             Learn more
           </Link>
           {!isDead && (
-            <button
-              type="button"
-              className="to-graveyard"
-              onClick={killPlant}
-              aria-label={`Move ${plant.name} to the graveyard`}
-              title="Move to graveyard"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path fillRule="evenodd" d="M5 19V9.500a7 7 0 0 1 14 0V19ZM11.100 6.500v2.200H9v1.800h2.100v5h1.800v-5H15V8.700h-2.100V6.500Z" />
-                <rect x="2.500" y="20" width="19" height="2.500" rx="1.250" />
-              </svg>
-            </button>
+            <div className="card-icons">
+              <Link
+                to="/diary"
+                state={{ newEntryFor: plant.uid }}
+                className="card-icon"
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`Write a diary entry about ${plant.name}`}
+                title="Write a diary entry"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 21l1.300-5.200L15.600 4.500l3.900 3.900L8.200 19.700ZM16.800 3.300l1.100-1.100a1.500 1.500 0 0 1 2.100 0l1.800 1.800a1.500 1.500 0 0 1 0 2.100l-1.100 1.100Z" />
+                </svg>
+              </Link>
+              <button
+                type="button"
+                className="card-icon to-graveyard"
+                onClick={killPlant}
+                aria-label={`Move ${plant.name} to the graveyard`}
+                title="Move to graveyard"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fillRule="evenodd" d="M5 19V9.500a7 7 0 0 1 14 0V19ZM11.100 6.500v2.200H9v1.800h2.100v5h1.800v-5H15V8.700h-2.100V6.500Z" />
+                  <rect x="2.500" y="20" width="19" height="2.500" rx="1.250" />
+                </svg>
+              </button>
+            </div>
           )}
         </div>
       </div>

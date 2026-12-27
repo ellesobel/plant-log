@@ -1,33 +1,21 @@
-#back-garden-link{
-    width: 400px;
-    margin: auto;
-    height: 175px;
-    text-decoration: none;
-    color: var(--bkgd);
-    background-color: var(--medgreen);
-    border: none;
-    padding: 12px 17px;
-    font-size: 20px;
-    font-family: 'Times New Roman', Times, serif;
+#back-garden-link {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1;
+    padding: 10px 16px;
     border-radius: 12px;
-    position: relative;
-    outline: solid 3px transparent;
+    background-color: var(--medgreen);
+    color: var(--bkgd);
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 18px;
+    text-decoration: none;
     transition: all .2s ease;
-
-}
-#back-garden-btn {
-    margin: 50px;
 }
 
 #back-garden-link:hover {
-    color: var(--medgreen);
     background-color: var(--bkgd);
-    outline-color: var(--medgreen);
-}
-
-#back-garden-link a {
-    position: absolute;
-    top: 100px;
+    color: var(--medgreen);
 }
 
 .plant-photo {
@@ -103,8 +91,10 @@
 
 .plant-facts {
     width: 100%;
+    min-width: 0;
     gap: 5%;
     margin-top: 30px;
+    margin-bottom: 50px;
 }
 
 .words-for-plants h3 {
@@ -144,4 +134,13 @@
     }
     
 
+}
+
+/* On phones the photo spans the screen, so the button has room on it. */
+@media (max-width: 700px) {
+    .plant-photo {
+        width: 100%;
+        height: 75vw;
+        margin: 0 0 -30px;
+    }
 }

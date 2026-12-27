@@ -1,4 +1,4 @@
-import { getToday } from '../today';
+import { getToday } from '../dates';
 import { useState, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import LogPlantForm from './LogPlantForm';
@@ -49,6 +49,7 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
     added.current = true;
 
     const newPlant = {
+      uid: crypto.randomUUID(),
       name: selectedPlant.common_name,
       id: selectedPlant.id,
       scientificName: selectedPlant.scientific_name?.[0],

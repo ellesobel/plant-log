@@ -52,7 +52,8 @@
 
 .card-caption {
     display: flex;
-    flex: 1;
+    height: 83px;
+    margin-top: auto;
     flex-direction: column;
     justify-content: center;
     gap: 3px;
@@ -140,9 +141,13 @@
     background-color: var(--dark);
 }
 
-.to-graveyard {
+.card-icons {
     display: flex;
     margin-right: -6px;
+}
+
+.card-icon {
+    display: flex;
     padding: 5px 6px;
     border: none;
     background: none;
@@ -150,12 +155,12 @@
     transition: color .15s;
 }
 
-.to-graveyard svg {
+.card-icon svg {
     width: 24px;
     height: 24px;
     fill: currentColor;
 }
 
-.to-graveyard:hover {
+.card-icon:hover {
     color: var(--dark);
 }

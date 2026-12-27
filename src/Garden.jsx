@@ -1,30 +1,17 @@
 import { useState, useEffect } from 'react';
 import PlantDeck from './Components/PlantDeck';
-import { getToday } from './today';
+import HomeLink from './Components/HomeLink';
+import { getToday } from './dates';
+import { loadPlants } from './plants';
 import AddPlantOverlay from './Components/AddPlantOverlay';
 import { NavLink } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import './Garden.css';
 
 function Garden() {
-  const [plants, setPlants] = useState([]);
+  const [plants, setPlants] = useState(() => loadPlants('plants'));
   const [showOverlay, setShowOverlay] = useState(false);
-  const [deadPlants, setDeadPlants] = useState([]);
-
-
-
-  useEffect(() => {
-    const storedPlants = localStorage.getItem('plants');
-    const storedDeadPlants = localStorage.getItem('deadPlants');
-
-    if (storedPlants) {
-      setPlants(JSON.parse(storedPlants));
-    }
-
-    if (storedDeadPlants) {
-      setDeadPlants(JSON.parse(storedDeadPlants));
-    }
-  }, []);
+  const [deadPlants, setDeadPlants] = useState(() => loadPlants('deadPlants'));
 
   useEffect(() => {
     localStorage.setItem('plants', JSON.stringify(plants));
@@ -56,15 +43,7 @@ function Garden() {
 
   return (
     <div className="garden" id="garden">
-      <nav>
-        <NavLink to="/" end>
-          <img className="home-btn" src="https://gallery.yopriceville.com/downloadfullsize/send/26155" alt="leaf"></img>
-          <span id="letter-h">H</span>
-          <span id="letter-o">O</span>
-          <span id="letter-m">M</span>
-          <span id="letter-e">E</span>
-        </NavLink>
-      </nav>
+      <HomeLink />
 
       <h1>My Garden</h1>
       <h2 id="slogan">Track your plants, note their needs, watch them thrive</h2>
@@ -72,6 +51,7 @@ function Garden() {
       <button id="new-plant-btn" onClick={() => setShowOverlay(true)}>
         Log New Plant
       </button>
+      <NavLink to="/diary" id="diary-link" end>My Diary</NavLink>
 
       <AnimatePresence>
         {showOverlay && (

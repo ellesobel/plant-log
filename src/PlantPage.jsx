@@ -1,15 +1,21 @@
 import { useParams, useLocation, NavLink } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 
+import PlantDiary from './Components/PlantDiary';
 import QuickFacts from './Components/QuickFacts';
 import './PlantPage.css'
 import { fetchDetails, getSavedDetails } from './perenual';
+import { loadAllPlants } from './plants';
 import { toPhotoInfo, usePlantPhoto } from './usePlantPhoto';
 
 function PlantPage() {
     const { id } = useParams();
     const location = useLocation();
-    const plantFromState = location.state?.plant;
+    const [plants] = useState(loadAllPlants);
+    // Which of your plants this is, or the first of its species after opening a bare link.
+    const gardenPlant = plants.find(({ uid }) => uid === location.state?.plant?.uid)
+        || plants.find((plant) => String(plant.id) === id);
+    const savedPlant = gardenPlant || location.state?.plant;
     const [details, setDetails] = useState(() => getSavedDetails(id));
     const [loading, setLoading] = useState(!details);
 
@@ -31,9 +37,9 @@ function PlantPage() {
     // use what was saved when it was added to the garden.
     const plantData = details || {
         id,
-        common_name: plantFromState?.name,
-        scientific_name: plantFromState?.scientificName && [plantFromState.scientificName],
-        default_image: { medium_url: plantFromState?.imageUrl },
+        common_name: savedPlant?.name,
+        scientific_name: savedPlant?.scientificName && [savedPlant.scientificName],
+        default_image: { medium_url: savedPlant?.imageUrl },
     };
     const photo = usePlantPhoto(toPhotoInfo(plantData));
 
@@ -41,6 +47,7 @@ function PlantPage() {
         <div className="plant-page">
 
             <figure className="plant-photo">
+                <NavLink to="/garden" id="back-garden-link" end>Return to Garden</NavLink>
                 <img
                     src={photo.src.replace(/(inaturalist.*)\/medium\./, '$1/large.')}
                     onError={photo.onError}
@@ -62,9 +69,8 @@ function PlantPage() {
                     {loading
                         ? <p className="rating-text">Loading plant details...</p>
                         : <QuickFacts plant={plantData} />}
-                </div>
-                <div id="back-garden-btn">
-                    <NavLink to="/garden" id="back-garden-link" end> Return to Garden </NavLink>
+
+                    {gardenPlant && <PlantDiary plant={gardenPlant} plants={plants} />}
                 </div>
             </div>
         </div>

@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 
 import App from './App.jsx'
 import Garden from './Garden.jsx'
+import Diary from './Diary.jsx'
 import Graveyard from './Graveyard.jsx'
 import PlantPage from './PlantPage';
 
@@ -23,6 +24,7 @@ function AnimatedRoutes() {
           <Routes location={location}>
             <Route path="/" element={<App />} />
             <Route path="garden" element={<Garden />} />
+            <Route path="diary" element={<Diary />} />
             <Route path="graveyard" element={<Graveyard />} />
             <Route path="/plants/:id" element={<PlantPage />} />
           </Routes>

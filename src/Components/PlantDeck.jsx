@@ -1,8 +1,17 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import './PlantDeck.css'
 import PlantCard from "./PlantCard";
+import { useDiary } from "../useDiary";
 
 function PlantDeck({ plants, handleKillPlant, isDead = false }) {
+  const { entries, failed } = useDiary();
+  const loaded = entries || failed;
+
+  // Entries are sorted newest first, so this finds the latest photo.
+  const getDiaryPhoto = (plant) => (
+    entries?.find((entry) => entry.plantUid === plant.uid && entry.photo)?.photo
+  );
+
   // The same plant can be logged twice, so number repeats to keep keys unique.
   const seen = {};
   const keyedPlants = plants.map((plant) => {
@@ -25,6 +34,8 @@ function PlantDeck({ plants, handleKillPlant, isDead = false }) {
           >
             <PlantCard
               plant={plant}
+              diaryPhoto={getDiaryPhoto(plant)}
+              diaryLoaded={Boolean(loaded)}
               handleKillPlant={handleKillPlant}
               isDead={isDead}
             />
