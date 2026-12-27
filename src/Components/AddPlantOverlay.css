@@ -49,11 +49,27 @@
   box-sizing: border-box;
   flex: 1;
   width: 100%;
-  max-width: 1400px;
+  min-height: 0;
   overflow-y: auto;
-  padding-bottom: 40px;
-  padding-left: 5%;
-  padding-right: 5%;
+  /* full width, so scrolling works anywhere, with the photos in the middle */
+  padding: 0 max(5%, (100% - 1260px) / 2) 40px;
+}
+
+/* These still scroll, just without a bar. */
+.search-results-wrapper,
+.search-box {
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.search-results-wrapper::-webkit-scrollbar,
+.search-box::-webkit-scrollbar {
+  display: none;
+}
+
+/* The garden behind stays put, and its scrollbar goes away too. */
+html:has(.overlay) {
+  overflow: hidden;
 }
 
 .search-message {
