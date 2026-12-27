@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion';
 import "./LogPlantForm.css"
+import CloseButton from './CloseButton';
 import FitText from './FitText';
 import PlantPhoto from './PlantPhoto';
 import { toPhotoInfo } from '../usePlantPhoto';
 
-function LogPlantForm({ selectedPlant, date, setDate, notes, setNotes, handleAddPlant, goBack }) {
+function LogPlantForm({ selectedPlant, date, setDate, notes, setNotes, handleAddPlant, goBack, close }) {
   return (
     <motion.div
       className="log-plant-form"
@@ -13,7 +14,10 @@ function LogPlantForm({ selectedPlant, date, setDate, notes, setNotes, handleAdd
       exit={{ opacity: 0 }}
       transition={{ duration: 0.15 }}
     >
-      <button type="button" onClick={goBack} id="back">← Back to search</button>
+      <div className="log-plant-top">
+        <button type="button" onClick={goBack} id="back">← Back to search</button>
+        <CloseButton onClick={close} />
+      </div>
       <div className="log-plant-columns">
         <div className="log-plant-photo">
           <PlantPhoto plant={toPhotoInfo(selectedPlant)} renew={false} />

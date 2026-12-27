@@ -2,6 +2,7 @@ import { getToday } from '../dates';
 import { useState, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import LogPlantForm from './LogPlantForm';
+import CloseButton from './CloseButton';
 import FitText from './FitText';
 import SearchBar from './SearchBar';
 import './AddPlantOverlay.css'
@@ -82,8 +83,6 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.15 }}
     >
-      <button className="close-button" onClick={closeOverlay}>X</button>
-
       <div className="search-box">
         <AnimatePresence mode="wait" initial={false}>
         {!selectedPlant ? (
@@ -95,6 +94,7 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
+            <CloseButton onClick={closeOverlay} />
             <SearchBar term={searchTerm} setTerm={setSearchTerm} onSearch={handleSearch} onPick={showPlants} />
             <div className='search-results-wrapper'>
               <div role="status">
@@ -142,6 +142,7 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
             notes={notes}
             setNotes={setNotes}
             handleAddPlant={handleAddPlant}
+            close={closeOverlay}
             goBack={() => setSelectedPlant(null)}
           />
         )}

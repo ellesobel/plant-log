@@ -10,30 +10,13 @@
   z-index: 1000;
 }
 
-.close-button {
+/* In the corner of the screen while searching */
+.search-step .close-button {
   position: fixed;
-  font-size: 4rem;
-  cursor: pointer;
-  width: 40px;
-  height: 40px;
-  font-size: 20px;
-  font-weight: bolder;
-  background-color: var(--medgreen);
+  top: 28px;
+  right: 28px;
+  z-index: 2;
   color: var(--bkgd);
-  border: none;
-  border-radius: 10px;
-  z-index: 1000;
-  top: 5%;
-  right: 7%;
-  transition: all .2s ease;
-  border: solid 3px var(--medgreen);
-}
-
-
-.close-button:hover {
-  background-color: var(--bkgd);
-  color: var(--medgreen);
-  border: solid 3px var(--medgreen);
 }
 
 .search-box {

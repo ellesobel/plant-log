@@ -10,10 +10,18 @@
     text-align: left;
 }
 
+.log-plant-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: -8px -14px 0 0;
+    color: var(--medgreen);
+}
+
 .log-plant-columns {
     display: flex;
     gap: 32px;
-    margin-top: 16px;
+    margin-top: 8px;
 }
 
 .log-plant-photo {
