@@ -42,7 +42,7 @@ function PlantPage() {
         scientific_name: savedPlant?.scientificName && [savedPlant.scientificName],
         default_image: { medium_url: savedPlant?.imageUrl },
     };
-    const photo = usePlantPhoto(toPhotoInfo(plantData));
+    const photo = usePlantPhoto(toPhotoInfo({ ...plantData, photoVariant: savedPlant?.photoVariant }));
 
     return (
         <div className="plant-page">
@@ -54,6 +54,12 @@ function PlantPage() {
                     onError={photo.onError}
                     alt={plantData.common_name || ''}
                 />
+                {photo.fromPerenual && (
+                    <figcaption>
+                        Photo via Perenual
+                        {plantData.default_image?.license_name && ` (${plantData.default_image.license_name})`}
+                    </figcaption>
+                )}
                 {photo.credit && (
                     <figcaption>
                         Photo: {photo.credit}, via{' '}

@@ -8,7 +8,7 @@ import SearchBar from './SearchBar';
 import './AddPlantOverlay.css'
 import PlantPhoto from './PlantPhoto';
 import { searchPlants } from '../perenual';
-import { toPhotoInfo } from '../usePlantPhoto';
+import { giveVariants, toPhotoInfo } from '../usePlantPhoto';
 
 
 function AddPlantOverlay({ addPlant, closeOverlay }) {
@@ -29,7 +29,7 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
     latestSearch.current++;
     setSearching(false);
     setMessage('');
-    setSearchResults(plants);
+    setSearchResults(giveVariants(plants));
   };
 
   const handleSearch = async (term) => {
@@ -40,7 +40,7 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
     try {
       const plants = await searchPlants(term);
       if (search !== latestSearch.current) return; // a suggestion was picked meanwhile
-      setSearchResults(plants);
+      setSearchResults(giveVariants(plants));
       if (plants.length === 0) setMessage("No plants found. Try a new search!");
     } catch (error) {
       console.error("Error fetching plant data:", error);
@@ -67,6 +67,7 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
       id: selectedPlant.id,
       scientificName: selectedPlant.scientific_name?.[0],
       imageUrl: selectedPlant.default_image?.medium_url,
+      photoVariant: selectedPlant.photoVariant,
       date: date,
       details: notes,
     };

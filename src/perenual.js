@@ -23,13 +23,16 @@ function getSavedList(query) {
   return saved && Date.now() - saved.savedAt < SEARCH_LIFETIME ? saved : null;
 }
 
+// One request renews the photo links of a whole list, which last a day.
+const isFresh = (list) => !list.plants.some((plant) => isExpired(plant.default_image.medium_url));
+
 // Lists being fetched, so searching while suggestions load shares the request.
 const listRequests = {};
 
 // Returns { plants, complete }: Perenual's first 30 matches, and whether that's all of them.
 async function fetchList(query) {
   const saved = getSavedList(query);
-  if (saved) return saved;
+  if (saved && isFresh(saved)) return saved;
 
   if (!listRequests[query]) {
     listRequests[query] = axios
@@ -47,7 +50,12 @@ async function fetchList(query) {
       })
       .finally(() => { delete listRequests[query]; });
   }
-  return listRequests[query];
+  try {
+    return await listRequests[query];
+  } catch (error) {
+    if (saved) return saved; // better without some photos than not at all
+    throw error;
+  }
 }
 
 export async function searchPlants(term) {
@@ -82,7 +90,7 @@ export async function getSuggestions(term) {
 
   for (let length = query.length; length >= MIN_LETTERS; length--) {
     const list = getSavedList(query.slice(0, length));
-    if (!list) continue;
+    if (!list || !isFresh(list)) continue;
     const suggestions = toSuggestions(list.plants, query);
     if (list.complete || length === query.length || suggestions.length >= ENOUGH) return suggestions;
   }
