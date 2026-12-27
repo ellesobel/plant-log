@@ -151,6 +151,7 @@
     border-radius: var(--radius);
     background-color: var(--photo-paper);
     box-shadow: var(--shadow-flat);
+    font-family: var(--font-hand);
     rotate: -1deg;
 }
 
@@ -162,6 +163,7 @@
     width: 60px;
     background-color: var(--tape);
     color: var(--kraft-ink);
+    font-size: var(--text-hand);
     line-height: 18px;
     text-align: center;
     clip-path: polygon(0 0, 100% 0, 97% 18%, 100% 36%, 96% 55%, 99% 76%, 97% 100%, 2% 100%, 4% 80%, 0 62%, 3% 42%, 1% 22%);
@@ -169,6 +171,8 @@
 }
 
 .card-slip p {
+    font-size: var(--text-hand);
+    line-height: 1.05;
     display: -webkit-box;
     overflow: hidden;
     -webkit-box-orient: vertical;

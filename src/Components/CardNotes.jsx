@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { formatDate } from '../dates';
 import PinIcon from './PinIcon';
@@ -16,6 +16,14 @@ function CardNotes({ pinnedNote, entry }) {
   const pin = useRef(null);
   const slip = useRef(null);
   const slipText = useRef(null);
+
+  // Render again once the handwriting font arrives, so the slip is measured with it.
+  const [, setFontReady] = useState(false);
+  useEffect(() => {
+    let current = true;
+    document.fonts.load('18px Caveat').then(() => current && setFontReady(true), () => {});
+    return () => { current = false; };
+  }, []);
 
   // Runs after every render, because the care ratings change how much room there is.
   useLayoutEffect(() => {

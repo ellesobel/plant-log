@@ -49,6 +49,7 @@
 
   /* Type: one family, one weight */
   --font: Georgia, 'Times New Roman', Times, serif;
+  --font-hand: Caveat, var(--font); /* diary entries on cards only */
   --text-hero: 60px;
   --text-title: 38px;
   --text-heading: 30px;
@@ -56,6 +57,7 @@
   --text-body: 16px;
   --text-small: 14px;
   --text-caption: 13px;
+  --text-hand: 18px; /* Caveat runs small */
 }
 
 @media (max-width: 700px) {
