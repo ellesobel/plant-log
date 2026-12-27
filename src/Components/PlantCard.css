@@ -146,26 +146,24 @@
 /* A slip of paper, taped to the card */
 .card-slip {
     position: relative;
-    display: flex;
     flex-shrink: 0;
-    align-items: flex-end;
-    gap: 8px;
-    padding: 10px 9px 6px;
+    padding: 11px 9px 6px;
     border-radius: var(--radius);
     background-color: var(--photo-paper);
     box-shadow: var(--shadow-flat);
     rotate: -1deg;
 }
 
-/* Masking tape with torn ends */
-.card-slip::before {
-    content: '';
+/* The date, written on masking tape with torn ends */
+.card-slip small {
     position: absolute;
-    top: -8px;
-    left: calc(50% - 27px);
-    width: 54px;
-    height: 16px;
+    top: -9px;
+    left: calc(50% - 30px);
+    width: 60px;
     background-color: var(--tape);
+    color: var(--kraft-ink);
+    line-height: 18px;
+    text-align: center;
     clip-path: polygon(0 0, 100% 0, 97% 18%, 100% 36%, 96% 55%, 99% 76%, 97% 100%, 2% 100%, 4% 80%, 0 62%, 3% 42%, 1% 22%);
     rotate: -2deg;
 }
