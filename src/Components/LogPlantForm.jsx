@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import "./LogPlantForm.css"
+import FitText from './FitText';
 import PlantPhoto from './PlantPhoto';
 import { toPhotoInfo } from '../usePlantPhoto';
 
@@ -10,20 +11,20 @@ function LogPlantForm({ selectedPlant, date, setDate, notes, setNotes, handleAdd
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
+      transition={{ duration: 0.15 }}
     >
-      <button onClick={goBack} id="back">← Back</button>
-      <div className="overlay-content">
-        <div id="left-side">
+      <button type="button" onClick={goBack} id="back">← Back to search</button>
+      <div className="log-plant-columns">
+        <div className="log-plant-photo">
           <PlantPhoto plant={toPhotoInfo(selectedPlant)} renew={false} />
         </div>
-        <div id="right-side">
-          <div id="name-of-plant">
-            <h2>{selectedPlant.common_name}</h2>
-            <h3>{selectedPlant.scientific_name}</h3>
+        <div className="log-plant-fields">
+          <div>
+            <FitText as="h2" maxSize={30} minSize={18} maxHeight={74}>{selectedPlant.common_name}</FitText>
+            <i>{selectedPlant.scientific_name}</i>
           </div>
           <label>
-            Date:
+            Date
             <input
               id="date-input"
               type="date"
@@ -33,15 +34,16 @@ function LogPlantForm({ selectedPlant, date, setDate, notes, setNotes, handleAdd
           </label>
 
           <label>
-            Notes:
+            Pinned note
             <textarea
+              rows="5"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
             />
           </label>
+          <button type="button" onClick={handleAddPlant} id="add-plant">Add to garden</button>
         </div>
       </div>
-      <button onClick={handleAddPlant} id="add-plant">Add Plant to Garden</button>
     </motion.div>
   );
 }

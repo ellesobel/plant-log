@@ -1,180 +1,138 @@
-.log-plant-form button,
-#date-input {
-    color: var(--bkgd);
-    background-color:var(--medgreen);
-    border: none;
-    padding: 10px 17px;
-    font-size: 20px;
-    font-family: 'Times New Roman', Times, serif;
-    border-radius: 12px;
-    transition: all .2s ease;
-    position: relative;
-}
-
 .log-plant-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-#back {
-    width: 120px;
-}
-
-#add-plant {
-    width: 350px;
-    font-size: 35px;
-    align-self: center;
-    padding: 2%;
-    margin-bottom: 30px;
-}
-
-.overlay-content {
-    display: flex;
-    gap: 50px;
-}
-
-
-#right-side {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: flex-start;
-}
-
-#left-side img {
-    height: 500px;
-    width: 500px;
-    object-fit: cover;
-}
-
-.overlay-content h2 {
-    color: var(--bkgd);
-    font-size: 40px;
-    font-style: italic;
-}
-
-#name-of-plant {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    box-sizing: border-box;
+    width: min(760px, 100%);
+    margin: auto; /* centered, but still scrolls when the screen is short */
+    padding: 24px 32px 32px;
+    border-radius: 10px;
+    background-color: var(--bkgd);
+    color: var(--dark);
+    font-family: Georgia, 'Times New Roman', Times, serif;
     text-align: left;
+}
+
+.log-plant-columns {
+    display: flex;
+    gap: 32px;
+    margin-top: 16px;
+}
+
+.log-plant-photo {
+    box-sizing: border-box;
+    flex: 0 0 320px;
+    align-self: center;
+    padding: 13px 13px 44px;
+    border-radius: 3px;
+    background-color: white;
+    box-shadow: 0 1px 2px rgba(60, 40, 10, .25), 0 8px 18px rgba(60, 40, 10, .16);
+    rotate: -1.5deg;
+}
+
+.log-plant-photo img {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    background-color: var(--bkgd);
+}
+
+.log-plant-fields {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.log-plant-fields h2 {
+    color: var(--medgreen);
+    font-weight: normal;
+    line-height: 1.15;
     text-transform: capitalize;
 }
 
-.overlay-content h3 {
-    color: var(--bkgd);
+.log-plant-fields i {
+    color: var(--lightgreen);
+    font-size: 16px;
 }
 
-.log-plant-form label {
-    font-size: 25px;
-    color: var(--bkgd);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-}
-
-#right-side textarea {
-    color: var(--bkgd);
-    background-color: var(--medgreen);
-    font-family: 'Times New Roman', Times, serif;
-    font-size: 20px;
-    padding: 5px;
-}
-
-#back:hover,
-#add-plant:hover {
-    background-color: var(--bkgd);
+.log-plant-fields label {
     color: var(--medgreen);
+    font-size: 17px;
 }
 
-@media (max-width:800px) {
-    .overlay-content {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 1vw;
-    }
+.log-plant-fields input,
+.log-plant-fields textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 7px;
+    padding: 10px 12px;
+    border: 1px solid #cbbfa9;
+    border-radius: 8px;
+    background-color: #fffaf2;
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.45;
+    resize: vertical;
+}
 
+.log-plant-fields input {
+    width: 190px;
+}
+
+#back {
+    padding: 4px 0;
+    border: none;
+    background: none;
+    color: var(--lightgreen);
+    font-family: inherit;
+    font-size: 15px;
+    transition: color .15s;
+}
+
+#back:hover {
+    color: var(--dark);
+}
+
+#add-plant {
+    align-self: flex-start;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--medgreen);
+    color: var(--bkgd);
+    font-family: inherit;
+    font-size: 18px;
+    transition: background-color .15s;
+}
+
+#add-plant:hover {
+    background-color: var(--dark);
+}
+
+.log-plant-form :focus-visible {
+    outline: 3px solid var(--lightgreen);
+    outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
     .log-plant-form {
-        margin-top: -60px;
-        overflow-y: scroll;
+        padding: 18px 20px 24px;
     }
 
-    #left-side {
-        display: flex;
-        margin-top: -10px;
-        width: 70%;
-        height: 70%;
+    .log-plant-columns {
+        flex-direction: column;
+        gap: 22px;
     }
 
-    #left-side img {
-        width: 60vw;
-        height: 60vw;
-        margin-bottom: -5vw;
+    .log-plant-photo {
+        flex: none;
+        width: 230px;
+        padding: 10px 10px 32px;
     }
 
-    .log-plant-form label {
-        flex-direction: row;
+    .log-plant-photo img {
+        height: 210px;
     }
-
-    #right-side {
-        gap: 5vw;
-    }
-
-    #back {
-        margin-left: 2%;
-    }
-
-    #add-plant {
-        margin-top: 10vw;
-    }
-}
-
-@media(max-width:650px) {
-    #back {
-        margin-bottom: 20px;
-        margin-left: 5%;
-    }
-
-    #left-side img {
-        margin-bottom: -10vw;
-    }
-
-    #add-plant {
-        margin-top: 15vw;
-    }
-}
-
-@media(max-width:500px) {
-
-    #left-side img {
-        margin-bottom: -15vw;
-        height: 70vw;
-        width: 70vw;
-    }
-
-    #add-plant {
-        margin-top: 20vw;
-    }
-
-    #right-side {
-        padding-left: 5%;
-        padding-right: 5%;
-
-    }
-}
-
-@media(max-width:420px) {
-
-    #left-side img {
-        margin-bottom: -25vw;
-        height: 70vw;
-        width: 70vw;
-    }
-
-    #add-plant {
-        margin-top: 35vw;
-    }
-
 }

@@ -119,7 +119,12 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
                     transition={{ duration: 0.15 }}
                   >
                     <PlantPhoto plant={toPhotoInfo(plant)} alt="" renew={false} />
-                    <FitText as="span" className="plant-result-name" maxSize={20} minSize={13} maxHeight={70}>{plant.common_name}</FitText>
+                    <div className="plant-result-caption">
+                      <FitText as="h4" className="plant-result-name" maxSize={18} minSize={13} maxHeight={42}>{plant.common_name}</FitText>
+                      {plant.scientific_name?.[0] && (
+                        <FitText as="i" maxSize={13} minSize={9} maxHeight={17}>{plant.scientific_name[0]}</FitText>
+                      )}
+                    </div>
                   </motion.button>
                 ))}
               </div>
