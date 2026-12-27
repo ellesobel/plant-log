@@ -34,8 +34,29 @@
 
 .diary-buttons {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 22px;
+    gap: 12px;
+}
+
+.diary .diary-buttons > * {
+    box-sizing: border-box;
+    padding: 10px 17px;
+    border: 2px solid var(--medgreen);
+    border-radius: 10px;
+    font-size: 17px;
+    line-height: 1.2;
+}
+
+.diary-return {
+    color: var(--medgreen);
+    text-decoration: none;
+    transition: background-color .15s, color .15s;
+}
+
+.diary-return:hover {
+    background-color: var(--medgreen);
+    color: var(--bkgd);
 }
 
 .diary-filter {

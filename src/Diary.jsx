@@ -86,7 +86,7 @@ function Diary() {
           <h2>Notes and photos from the garden</h2>
         </div>
         <div className="diary-buttons">
-          <Link to="/garden" className="entry-link-btn">Return to Garden</Link>
+          <Link to="/garden" className="diary-return">← Return to Garden</Link>
           {hasLivingPlants && (
             <button type="button" className="entry-main-btn" onClick={() => setOpen({ entry: { plantUid: activeFilter }, editing: true })}>
               New entry
