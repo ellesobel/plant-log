@@ -4,6 +4,7 @@ import { readStored, store } from './storage';
 // Only photos under a Creative Commons license are used, with their credit.
 
 const API = 'https://api.inaturalist.org/v1/taxa';
+const PLANTS = '47126'; // iNaturalist's id for the plant kingdom
 const LICENSES = ['cc0', 'cc-by', 'cc-by-sa', 'cc-by-nc', 'cc-by-nc-sa'];
 
 const requests = {};
@@ -33,8 +34,10 @@ async function getJson(url) {
 }
 
 async function lookUp(name) {
-  const params = new URLSearchParams({ q: name, iconic_taxa: 'Plantae', is_active: 'true', per_page: '10', locale: 'en' });
-  const { results } = await getJson(`${API}?${params}`);
+  const params = new URLSearchParams({ q: name, taxon_id: PLANTS, is_active: 'true', per_page: '10', locale: 'en' });
+  const { results: matches } = await getJson(`${API}?${params}`);
+  // Some animals share a name with a plant, e.g. Oenanthe is also a bird.
+  const results = matches.filter((result) => result.iconic_taxon_name === 'Plantae');
 
   // Only accept an exact match on the scientific, former or common name.
   const wanted = clean(name);
@@ -57,7 +60,7 @@ async function lookUp(name) {
 }
 
 export function findPhoto(name) {
-  const storageKey = `inat-photo-${clean(name)}`;
+  const storageKey = `inat-plant-${clean(name)}`;
   const saved = readStored(storageKey);
   if (saved) return Promise.resolve(saved.photo);
 
