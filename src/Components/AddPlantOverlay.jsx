@@ -3,6 +3,7 @@ import { useState, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import LogPlantForm from './LogPlantForm';
 import FitText from './FitText';
+import SearchBar from './SearchBar';
 import './AddPlantOverlay.css'
 import PlantPhoto from './PlantPhoto';
 import { searchPlants } from '../perenual';
@@ -20,23 +21,34 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
   const [searching, setSearching] = useState(false);
   const added = useRef(false);
 
-  const handleSearch = async (e) => {
-    e.preventDefault();
-    if (searching || !searchTerm.trim()) return;
+  const latestSearch = useRef(0);
+
+  // A suggestion comes with its plants, so there's nothing to look up.
+  const showPlants = (plants) => {
+    latestSearch.current++;
+    setSearching(false);
+    setMessage('');
+    setSearchResults(plants);
+  };
+
+  const handleSearch = async (term) => {
+    if (searching || !term.trim()) return;
+    const search = ++latestSearch.current;
     setSearching(true);
     setMessage('');
     try {
-      const plants = await searchPlants(searchTerm);
+      const plants = await searchPlants(term);
+      if (search !== latestSearch.current) return; // a suggestion was picked meanwhile
       setSearchResults(plants);
       if (plants.length === 0) setMessage("No plants found. Try a new search!");
     } catch (error) {
       console.error("Error fetching plant data:", error);
+      if (search !== latestSearch.current) return;
       setSearchResults([]);
       setMessage("Something went wrong with the search. Please try again in a bit.");
     } finally {
-      setSearching(false);
+      if (search === latestSearch.current) setSearching(false);
     }
-
   };
 
   const handleSelectPlant = (plant) => {
@@ -83,16 +95,7 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
-            <form id="search-container" onSubmit={handleSearch}>
-              <input
-                id="search-form"
-                type="text"
-                placeholder="Search for a plant..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-              <button id="search-btn" type="submit">Search</button>
-            </form>
+            <SearchBar term={searchTerm} setTerm={setSearchTerm} onSearch={handleSearch} onPick={showPlants} />
             <div className='search-results-wrapper'>
               <div role="status">
                 {message && (
