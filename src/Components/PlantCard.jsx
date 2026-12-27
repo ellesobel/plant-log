@@ -72,6 +72,8 @@ function PlantCard({ plant, handleKillPlant, isDead = false }) {
 
         <small>Added {formatDate(plant.date)}</small>
 
+        <p className="card-notes">{plant.details}</p>
+
         {loading && <small>Loading care info...</small>}
         {ratings.length > 0 && (
           <div className="card-ratings">
@@ -83,8 +85,6 @@ function PlantCard({ plant, handleKillPlant, isDead = false }) {
             ))}
           </div>
         )}
-
-        <p className="card-notes">{plant.details}</p>
 
         <div className="card-actions">
           <Link
