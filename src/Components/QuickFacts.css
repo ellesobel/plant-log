@@ -23,23 +23,6 @@
   line-height: 32px;
 }
 
-.rating-icons {
-  display: flex;
-  gap: 6px;
-}
-
-.rating-icons svg {
-  width: 32px;
-  height: 32px;
-  overflow: visible;
-  color: #e2d6c6;
-  fill: currentColor;
-}
-
-.rating-drop .filled { color: #3f8fb5; }
-.rating-sun .filled { color: #e0a021; }
-.rating-trowel .filled { color: var(--medgreen); }
-
 .rating-text {
   margin-top: 4px;
   color: #4d6a3b;

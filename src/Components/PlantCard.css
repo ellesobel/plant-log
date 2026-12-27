@@ -1,134 +1,155 @@
-.plant-card,
-.card-front button,
-.card-back button,
-.plant-image,
-.card-front {
-    background-color: var(--creme);
-    height: 300px;
-    width: 200px;
-    line-height: 30px;
-    object-fit: cover;
-    outline: none;
+.card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 220px;
+    height: 322px;
     border: none;
-    font-family: 'Times New Roman', Times, serif;
-    color: var(--medgreen);
-    border-radius: 15px;
+    text-align: left;
+    color: var(--dark);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    box-shadow: 0 1px 2px rgba(60, 40, 10, .25), 0 8px 18px rgba(60, 40, 10, .16);
+    cursor: pointer;
+    transition: translate .2s ease, box-shadow .2s ease;
 }
 
-.plant-name {
-    margin-top: 20px;
-    margin-bottom: -15px;
-    padding: 0 12px;
-    line-height: 1.1;
+.card:hover {
+    translate: 0 -5px;
+    box-shadow: 0 2px 4px rgba(60, 40, 10, .25), 0 16px 28px rgba(60, 40, 10, .24);
+}
+
+.card:focus-visible,
+.card-back :focus-visible {
+    outline: 3px solid var(--lightgreen);
+    outline-offset: 2px;
+}
+
+.card small {
+    color: #6d6a55;
+    font-size: 13px;
+}
+
+.card-name {
+    color: var(--medgreen);
+    font-weight: normal;
+    line-height: 1.15;
     text-transform: capitalize;
 }
 
-.plant-date {
-    padding: 0 12px;
-    line-height: 1.2;
+/* Front: an instant photo */
+.card-front {
+    padding: 11px 11px 0;
+    border-radius: 4px;
+    background-color: white;
 }
 
-.plant-details {
-    padding: 0px 15px;
-    line-height: 17px;
-    height: 300px;
-    overflow-y: scroll;
-    overflow-x: hidden;
-    text-wrap: wrap;
-}
-
-.plant-details::-webkit-scrollbar {
-    display: none;
-}
-
-#kill-plant-btn,
-#more-details {
-    color: var(--bkgd);
-    ;
-    font-family: 'Times New Roman', Times, serif;
-    transition: all .2s ease;
-    border: none;
+.card-photo {
+    display: block;
     width: 100%;
-    border-radius: 0px;
+    height: 228px;
+    object-fit: cover;
+    background-color: var(--bkgd);
 }
 
-#more-details {
-    font-size: 17px;
-    line-height: 20px;
-    height: 50px;
-    padding: 10px;
-    margin-bottom: -10px;
+.card-caption {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 0 2px;
+}
+
+/* Back: a field guide page */
+.card-back {
+    gap: 8px;
+    padding: 14px;
+    border-radius: 4px;
+    background-color: #fffaf2;
+}
+
+.card-title {
+    width: 100%;
+    padding: 0 0 9px;
+    border: none;
+    border-bottom: 1px solid #e2d6c6;
+    background: none;
+    text-align: left;
+    font-family: inherit;
+}
+
+.card-title i {
+    display: block;
+    margin-top: 2px;
+    overflow: hidden;
+    color: var(--lightgreen);
+    font-size: 14px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.card-ratings {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 14px;
+}
+
+.card-ratings > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-ratings .rating-icons {
+    gap: 5px;
+}
+
+.card-ratings .rating-icons svg {
+    width: 16px;
+    height: 16px;
+}
+
+.card-notes {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.learn-more {
+    padding: 7px 12px;
+    border-radius: 8px;
     background-color: var(--medgreen);
+    color: var(--bkgd);
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color .2s ease;
 }
 
-#kill-plant-btn {
-    font-size: 12px;
-    height: 25px;
+.learn-more:hover {
     background-color: var(--dark);
 }
 
-#kill-plant-btn :hover {
-    background-color: var(--darkgreen);
-}
-
-#more-details:hover {
-    background-color: var(--creme);
-    ;
-    color: var(--medgreen);
-    outline: solid 3px var(--medgreen);
-}
-
-.card-back {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    outline: 3px solid var(--darkgreen);
-    border-radius: 15px 15px 20px 20px;
-}
-
-.plant-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
-    gap: 20px;
-    border-radius: 15px;
-}
-
-.card-front-content,
-.card-front-content *,
-.card-back {
-    transition: filter .2s ease;
-}
-
-.card-front :hover,
-.card-back:hover {
-    filter: drop-shadow(7px 7px 3px rgb(73, 59, 11));
-}
-
-.card-front img:hover,
-.flip-label:hover {
-    filter: none;
-}
-
-.card-front-content {
-    position: relative;
-    padding: 0;
+.to-graveyard {
+    padding: 7px 0;
     border: none;
     background: none;
+    color: #6d6a55;
+    font-family: inherit;
+    font-size: 14px;
+    text-decoration: underline;
+    transition: color .2s ease;
 }
 
-.flip-label {
-    position: absolute;
-    bottom: 15px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    color: var(--bkgd);
-    background-color: rgba(0, 0, 0, 0.674);
-    padding: 4px 12px;
-    line-height: 1.1;
-    z-index: 2;
-    text-transform: capitalize;
+.to-graveyard:hover {
+    color: var(--dark);
 }

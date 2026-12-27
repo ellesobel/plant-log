@@ -10,6 +10,9 @@ const SEARCH_LIFETIME = 30 * 24 * 60 * 60 * 1000; // 30 days
 const EXPIRY_MARGIN = 5 * 60 * 1000;
 const MAX_RESULTS = 6;
 
+// The free plan only has details for the first 3000 plants.
+export const hasFreeDetails = (id) => Number(id) <= 3000;
+
 export async function searchPlants(term) {
   const query = term.trim().toLowerCase().replace(/\s+/g, ' ');
   const storageKey = `search-${query}`;
