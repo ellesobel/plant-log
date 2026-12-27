@@ -1,51 +1,49 @@
-import { useParams, useLocation } from 'react-router-dom';
+import { useParams, useLocation, NavLink } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
-
 
 import QuickFacts from './Components/QuickFacts';
 import './PlantPage.css'
-import { fetchDetails, getCachedDetails, hasPhoto, isExpired } from './plantDetails';
-import backupImage from './assets/no_plant_pic.gif';
+import { fetchDetails, getSavedDetails } from './perenual';
+import { toPhotoInfo, usePlantPhoto } from './usePlantPhoto';
 
 function PlantPage() {
     const { id } = useParams();
     const location = useLocation();
     const plantFromState = location.state?.plant;
-    const [plantData, setPlantData] = useState(plantFromState || null);
+    const [details, setDetails] = useState(() => getSavedDetails(id));
+    const [loading, setLoading] = useState(!details);
 
     useEffect(() => {
-        const cached = getCachedDetails(id);
-        if (cached) {
-            setPlantData(cached);
-            // Saved facts stay good, but the photo link may need renewing.
-            if (!isExpired(cached.default_image?.original_url)) return;
-        }
-
+        if (!loading) return;
         let active = true;
         fetchDetails(id)
-            .then((details) => {
-                if (active) setPlantData(details);
+            .then((response) => {
+                if (active) setDetails(response);
             })
-            .catch((error) => console.error("Error fetching plant details:", error));
+            .catch((error) => console.error("Error fetching plant details:", error))
+            .finally(() => {
+                if (active) setLoading(false);
+            });
         return () => { active = false; };
-    }, [id]);
+    }, [id, loading]);
 
+    // Until the details arrive, or if they aren't available for this plant,
+    // use what was saved when it was added to the garden.
+    const plantData = details || {
+        id,
+        common_name: plantFromState?.name,
+        scientific_name: plantFromState?.scientificName && [plantFromState.scientificName],
+        default_image: { medium_url: plantFromState?.imageUrl },
+    };
+    const photo = usePlantPhoto(toPhotoInfo(plantData));
 
-    if (!plantData) {
-        return <div className="plant-page">Loading plant details...</div>;
-    }
-
-    const photo = plantData.default_image?.original_url;
     return (
         <div className="plant-page">
 
             <img
-                src={hasPhoto(photo) && !isExpired(photo) ? photo : backupImage}
-                onError={(e) => {
-                    e.currentTarget.src = backupImage;
-                }}
-                alt={plantData.common_name}
+                src={photo.src.replace(/(inaturalist.*)\/medium\./, '$1/large.')}
+                onError={photo.onError}
+                alt={plantData.common_name || ''}
             />
             <div className='plant-facts'>
                 <h1 id="plant-name">{plantData.common_name}</h1>
@@ -53,7 +51,15 @@ function PlantPage() {
                 <div className='words-for-plants'>
                     <p className="description">{plantData.description}</p>
 
-                    <QuickFacts plant={plantData} />
+                    {loading
+                        ? <p className="rating-text">Loading plant details...</p>
+                        : <QuickFacts plant={plantData} />}
+                    {photo.credit && (
+                        <p className="photo-credit">
+                            Photo: {photo.credit}, via{' '}
+                            <a href={photo.link} target="_blank" rel="noreferrer">iNaturalist</a>
+                        </p>
+                    )}
                 </div>
                 <div id="back-garden-btn">
                     <NavLink to="/garden" id="back-garden-link" end> Return to Garden </NavLink>

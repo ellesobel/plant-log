@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import "./LogPlantForm.css"
-import backupImage from '../assets/no_plant_pic.gif';
+import PlantPhoto from './PlantPhoto';
+import { toPhotoInfo } from '../usePlantPhoto';
 
 function LogPlantForm({ selectedPlant, date, setDate, notes, setNotes, handleAddPlant, goBack }) {
   return (
@@ -14,11 +15,7 @@ function LogPlantForm({ selectedPlant, date, setDate, notes, setNotes, handleAdd
       <button onClick={goBack} id="back">← Back</button>
       <div className="overlay-content">
         <div id="left-side">
-          {
-            (selectedPlant.default_image?.medium_url?.includes('upgrade_access.jpg'))
-              ? <img src={backupImage} alt={selectedPlant.common_name}></img>
-              : <img src={selectedPlant.default_image?.medium_url} alt={selectedPlant.common_name} />
-          }
+          <PlantPhoto plant={toPhotoInfo(selectedPlant)} renew={false} />
         </div>
         <div id="right-side">
           <div id="name-of-plant">

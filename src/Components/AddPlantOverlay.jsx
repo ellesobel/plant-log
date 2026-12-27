@@ -1,10 +1,11 @@
 import { useState, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import axios from 'axios';
 import LogPlantForm from './LogPlantForm';
 import FitText from './FitText';
 import './AddPlantOverlay.css'
-import backupImage from '../assets/no_plant_pic.gif';
+import PlantPhoto from './PlantPhoto';
+import { searchPlants } from '../perenual';
+import { toPhotoInfo } from '../usePlantPhoto';
 
 
 function AddPlantOverlay({ addPlant, closeOverlay }) {
@@ -20,26 +21,13 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
 
   const handleSearch = async (e) => {
     e.preventDefault();
-    if (searching) return;
+    if (searching || !searchTerm.trim()) return;
     setSearching(true);
     setMessage('');
     try {
-      const response = await axios.get(
-        `https://perenual.com/api/v2/species-list?key=sk-Kpae681501237719310187&q=${searchTerm}`
-      );
-
-      const allResults = response.data?.data || [];
-
-      const validPlants = allResults.filter(
-        (plant) => plant.default_image && plant.default_image.medium_url
-      );
-
-      if (validPlants.length === 0) {
-        setSearchResults([]);
-        setMessage("No plants found. Try a new search!");
-      } else {
-        setSearchResults(validPlants.slice(0, 6));
-      }
+      const plants = await searchPlants(searchTerm);
+      setSearchResults(plants);
+      if (plants.length === 0) setMessage("No plants found. Try a new search!");
     } catch (error) {
       console.error("Error fetching plant data:", error);
       setSearchResults([]);
@@ -62,11 +50,8 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
     const newPlant = {
       name: selectedPlant.common_name,
       id: selectedPlant.id,
-      imageUrl:
-        selectedPlant.default_image?.medium_url?.includes('upgrade_access.jpg')
-          ? backupImage
-          : selectedPlant.default_image?.medium_url,
-
+      scientificName: selectedPlant.scientific_name?.[0],
+      imageUrl: selectedPlant.default_image?.medium_url,
       date: date,
       details: notes,
     };
@@ -131,11 +116,7 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: index * 0.05, ease: 'easeOut' }}
                   >
-                    {
-                      (plant.default_image?.medium_url?.includes('upgrade_access.jpg'))
-                        ? <img src={backupImage} alt={plant.common_name}></img>
-                        : <img src={plant.default_image?.medium_url} alt={plant.common_name} />
-                    }
+                    <PlantPhoto plant={toPhotoInfo(plant)} alt="" renew={false} />
                     <FitText as="span" className="plant-result-name" maxSize={20} minSize={13} maxHeight={70}>{plant.common_name}</FitText>
                   </motion.button>
                 ))}
