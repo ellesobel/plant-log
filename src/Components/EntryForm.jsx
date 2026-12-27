@@ -103,20 +103,23 @@ function EntryForm({ entry, plants, onChange, onSave, onCancel }) {
           {!alreadyDead && (
             <label className="entry-died">
               <input type="checkbox" checked={died} onChange={(e) => update(setDied)(e.target.checked)} />
-              <div>
-                This plant died
-                {died && <small>Saving moves it to the graveyard.</small>}
-              </div>
+              This plant died
             </label>
           )}
         </div>
 
         <div className="entry-photo-field">
           <label>
-            {photo ? 'Photo' : 'Photo (optional)'}
-            <input type="file" accept="image/*" onChange={choosePhoto} />
+            <input type="file" accept="image/*" aria-label="Add a photo" title="Add a photo" onChange={choosePhoto} />
             <div className="entry-photo-box">
-              {photo ? <EntryPhoto photo={photo} alt="Your photo" /> : <p>{busy ? 'Opening photo...' : 'Add a photo'}</p>}
+              {photo ? <EntryPhoto photo={photo} alt="Your photo" /> : (
+                <div className="entry-photo-empty">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h3.500L9 4.500h6L16.500 7H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19H4a1.500 1.500 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 4 7Z" />
+                    <circle cx="12" cy="12.800" r="3.600" />
+                  </svg>
+                </div>
+              )}
             </div>
             {photo && <u>Change photo</u>}
           </label>

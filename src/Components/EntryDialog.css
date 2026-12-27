@@ -206,13 +206,19 @@ html:has(.entry-dialog[open]) {
     cursor: pointer;
 }
 
-.entry-died small {
-    display: block;
-    margin-top: 2px;
-}
-
 .entry-photo-field {
     width: 200px;
+}
+
+.entry-photo-field input {
+    overflow: hidden;
+    clip-path: inset(50%);
+    color: transparent;
+    font-size: 0;
+}
+
+.entry-photo-field input::file-selector-button {
+    display: none;
 }
 
 .entry-photo-field label {
@@ -230,14 +236,14 @@ html:has(.entry-dialog[open]) {
 .entry-photo-box {
     box-sizing: border-box;
     height: 210px;
-    margin: 7px 0 8px;
+    margin: 0 0 8px;
     padding: 9px 9px 26px;
     background-color: white;
     box-shadow: 0 1px 2px rgba(60, 40, 10, .25), 0 6px 14px rgba(60, 40, 10, .16);
 }
 
 .entry-photo-box img,
-.entry-photo-box p {
+.entry-photo-empty {
     display: block;
     box-sizing: border-box;
     width: 100%;
@@ -245,13 +251,25 @@ html:has(.entry-dialog[open]) {
     object-fit: cover;
 }
 
-.entry-photo-box p {
-    align-content: center;
+.entry-photo-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background-color: var(--bkgd);
-    color: var(--lightgreen);
-    font-size: 16px;
-    text-align: center;
-    text-decoration: underline;
+    transition: background-color .15s;
+}
+
+.entry-photo-empty svg {
+    width: 44px;
+    height: 44px;
+    fill: none;
+    stroke: var(--lightgreen);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+label:hover .entry-photo-empty {
+    background-color: #e8ead6;
 }
 
 /* Shared */
