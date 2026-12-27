@@ -1,0 +1,180 @@
+.log-plant-form button,
+#date-input {
+    color: var(--bkgd);
+    background-color:var(--medgreen);
+    border: none;
+    padding: 10px 17px;
+    font-size: 20px;
+    font-family: 'Times New Roman', Times, serif;
+    border-radius: 12px;
+    transition: all .2s ease;
+    position: relative;
+}
+
+.log-plant-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#back {
+    width: 120px;
+}
+
+#add-plant {
+    width: 350px;
+    font-size: 35px;
+    align-self: center;
+    padding: 2%;
+    margin-bottom: 30px;
+}
+
+.overlay-content {
+    display: flex;
+    gap: 50px;
+}
+
+
+#right-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+#left-side img {
+    height: 500px;
+    width: 500px;
+    object-fit: cover;
+}
+
+.overlay-content h2 {
+    color: var(--bkgd);
+    font-size: 40px;
+    font-style: italic;
+}
+
+#name-of-plant {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    text-transform: capitalize;
+}
+
+.overlay-content h3 {
+    color: var(--bkgd);
+}
+
+label {
+    font-size: 25px;
+    color: var(--bkgd);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+#right-side textarea {
+    color: var(--bkgd);
+    background-color: var(--medgreen);
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 20px;
+    padding: 5px;
+}
+
+#back:hover,
+#add-plant:hover {
+    background-color: var(--bkgd);
+    color: var(--medgreen);
+}
+
+@media (max-width:800px) {
+    .overlay-content {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1vw;
+    }
+
+    .log-plant-form {
+        margin-top: -60px;
+        overflow-y: scroll;
+    }
+
+    #left-side {
+        display: flex;
+        margin-top: -10px;
+        width: 70%;
+        height: 70%;
+    }
+
+    #left-side img {
+        width: 60vw;
+        height: 60vw;
+        margin-bottom: -5vw;
+    }
+
+    label {
+        flex-direction: row;
+    }
+
+    #right-side {
+        gap: 5vw;
+    }
+
+    #back {
+        margin-left: 2%;
+    }
+
+    #add-plant {
+        margin-top: 10vw;
+    }
+}
+
+@media(max-width:650px) {
+    #back {
+        margin-bottom: 20px;
+        margin-left: 5%;
+    }
+
+    #left-side img {
+        margin-bottom: -10vw;
+    }
+
+    #add-plant {
+        margin-top: 15vw;
+    }
+}
+
+@media(max-width:500px) {
+
+    #left-side img {
+        margin-bottom: -15vw;
+        height: 70vw;
+        width: 70vw;
+    }
+
+    #add-plant {
+        margin-top: 20vw;
+    }
+
+    #right-side {
+        padding-left: 5%;
+        padding-right: 5%;
+
+    }
+}
+
+@media(max-width:420px) {
+
+    #left-side img {
+        margin-bottom: -25vw;
+        height: 70vw;
+        width: 70vw;
+    }
+
+    #add-plant {
+        margin-top: 35vw;
+    }
+
+}

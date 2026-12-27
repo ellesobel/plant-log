@@ -1,0 +1,127 @@
+.plant-card,
+.card-front button,
+.card-back button,
+.plant-image,
+.card-front {
+    background-color: var(--creme);
+    height: 300px;
+    width: 200px;
+    line-height: 30px;
+    object-fit: cover;
+    outline: none;
+    border: none;
+    font-family: 'Times New Roman', Times, serif;
+    color: var(--medgreen);
+    border-radius: 15px;
+}
+
+.plant-name {
+    margin-top: 20px;
+    margin-left: 5px;
+    margin-right: 5px;
+    margin-bottom: -15px;
+    font-size: 27px;
+    text-transform: capitalize;
+}
+
+.plant-details {
+    padding: 0px 15px;
+    line-height: 17px;
+    height: 300px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    text-wrap: wrap;
+}
+
+.plant-details::-webkit-scrollbar {
+    display: none;
+}
+
+#kill-plant-btn,
+#more-details {
+    color: var(--bkgd);
+    ;
+    font-family: 'Times New Roman', Times, serif;
+    transition: all .2s ease;
+    border: none;
+    width: 100%;
+    border-radius: 0px;
+}
+
+#more-details {
+    font-size: 17px;
+    line-height: 20px;
+    height: 50px;
+    padding: 10px;
+    margin-bottom: -10px;
+    background-color: var(--medgreen);
+}
+
+#kill-plant-btn {
+    font-size: 12px;
+    height: 25px;
+    background-color: var(--dark);
+}
+
+#kill-plant-btn :hover {
+    background-color: var(--darkgreen);
+}
+
+#more-details:hover {
+    background-color: var(--creme);
+    ;
+    color: var(--medgreen);
+    outline: solid 3px var(--medgreen);
+    transition: .3s ease;
+}
+
+.card-back {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    outline: 3px solid var(--darkgreen);
+    border-radius: 15px 15px 20px 20px;
+}
+
+.plant-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    gap: 20px;
+    border-radius: 15px;
+}
+
+.card-front :hover,
+.card-back:hover {
+    filter: drop-shadow(7px 7px 3px rgb(73, 59, 11));
+    transition: all .2s ease;
+
+}
+
+.card-front img:hover,
+.flip-label:hover {
+    filter: none;
+}
+
+.card-front-content {
+    position: relative;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+.flip-label {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 28px;
+    color: var(--bkgd);
+    background-color: rgba(0, 0, 0, 0.674);
+    padding: 4px 0;
+    z-index: 2;
+    text-transform: capitalize;
+}

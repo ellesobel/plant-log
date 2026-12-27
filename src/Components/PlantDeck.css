@@ -1,0 +1,22 @@
+.plant-deck{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 40px;
+    z-index: 1;
+    transition: all .5s ease;
+}
+
+@media(max-width:700px) {
+    .plant-deck{
+        justify-content: center;
+        transition: all .5s ease;
+    }
+}
+
+@media(min-width:1100px) {
+    .plant-deck{
+        padding: 5% 20%;
+        transition: all .5s ease;
+    }
+}

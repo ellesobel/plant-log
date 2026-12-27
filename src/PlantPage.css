@@ -1,0 +1,118 @@
+#back-garden-link{
+    width: 400px;
+    margin: auto;
+    height: 175px;
+    text-decoration: none;
+    color: var(--bkgd);
+    background-color: var(--medgreen);
+    border: none;
+    padding: 12px 17px;
+    font-size: 20px;
+    font-family: 'Times New Roman', Times, serif;
+    border-radius: 12px;
+    position: relative;
+
+}
+#back-garden-btn {
+    margin: 50px;
+}
+
+#back-garden-link:hover {
+    color: var(--medgreen);
+    background-color: var(--bkgd);
+    outline: solid 3px var(--medgreen);
+}
+
+#back-garden-link a {
+    position: absolute;
+    top: 100px;
+}
+
+.plant-page img {
+    width: 50vw;
+    height: 100vh;
+    object-fit: cover;
+}
+
+.plant-page h1 {
+    margin: 20px;
+    font-size: 70px;
+    text-transform: capitalize;
+}
+
+.plant-page h2 {
+    margin-top: -20px;
+    font-size: 25px;
+    text-transform: capitalize;
+    font-style: italic;
+}
+
+.plant-page .description {
+    margin-right: 10%;
+    text-align: justify;
+    text-indent: 50px;
+    font-size: 20px;
+    line-height: 27px;
+}
+
+.words-for-plants {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin-top: auto;
+    margin-bottom: auto;
+    gap: 30px;
+}
+
+.plant-facts {
+    width: 100%;
+    gap: 5%;
+    margin-top: 30px;
+}
+
+.plant-info p {
+    line-height: 22px;
+    text-indent: 50px;
+    text-align: left;
+    text-transform: capitalize;
+}
+
+.words-for-plants h3 {
+    text-align: left;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.plant-page {
+    display: flex;
+    gap: 40px
+}
+
+.plant-page h2{
+    margin-bottom: 10px;
+}
+@media (max-width:1250px) {
+    .plant-page{
+        flex-direction: column;
+    }
+    .plant-page img{
+        width: 50vw;
+        height: 50vw;
+        margin: auto;
+        padding-top: 30px;
+        margin-bottom: -80px;
+    }
+    .plant-facts {
+        /* width: 100%; */
+        margin-top: 30px;
+        /* margin: 5%; */
+        /* padding-right: 5%; */
+    }
+
+    .words-for-plants{
+        padding-left: 10%;
+    }
+    
+
+}
