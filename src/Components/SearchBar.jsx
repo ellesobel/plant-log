@@ -12,6 +12,15 @@ function Suggestion({ name, typed }) {
   return <><b>{name.slice(0, start)}</b>{name.slice(start, end)}<b>{name.slice(end)}</b></>;
 }
 
+// The string the tag hangs from. One end goes behind the tag, the other in front.
+function Twine({ className, path }) {
+  return (
+    <svg className={`twine ${className}`} viewBox="0 0 80 180" aria-hidden="true">
+      <path d={path} />
+    </svg>
+  );
+}
+
 // onSearch(term) runs a search. onPick(plants) shows a suggestion's plants.
 function SearchBar({ term, setTerm, onSearch, onPick }) {
   const [typed, setTyped] = useState(''); // what suggestions are for; '' hides them
@@ -65,27 +74,37 @@ function SearchBar({ term, setTerm, onSearch, onPick }) {
 
   return (
     <form id="search-container" onSubmit={submit}>
-      <input
-        id="search-form"
-        type="text"
-        placeholder="Search for a plant..."
-        autoComplete="off"
-        role="combobox"
-        aria-label="Search for a plant"
-        aria-autocomplete="list"
-        aria-expanded={open}
-        aria-controls="search-suggestions"
-        aria-activedescendant={active >= 0 ? `suggestion-${active}` : undefined}
-        value={term}
-        onChange={(e) => {
-          setTerm(e.target.value);
-          setTyped(e.target.value.trim().toLowerCase());
-          if (!e.target.value.trim()) close();
-        }}
-        onKeyDown={handleKeyDown}
-        onBlur={close}
-      />
-      <button id="search-btn" type="submit">Search</button>
+      <Twine className="twine-back" path="M63 173C46 160 32 150 37 118S22 44 44 0" />
+      <div className="kraft-tag">
+        <div className="tag-hole" />
+        <input
+          id="search-form"
+          type="text"
+          placeholder="Search for a plant..."
+          autoComplete="off"
+          role="combobox"
+          aria-label="Search for a plant"
+          aria-autocomplete="list"
+          aria-expanded={open}
+          aria-controls="search-suggestions"
+          aria-activedescendant={active >= 0 ? `suggestion-${active}` : undefined}
+          value={term}
+          onChange={(e) => {
+            setTerm(e.target.value);
+            setTyped(e.target.value.trim().toLowerCase());
+            if (!e.target.value.trim()) close();
+          }}
+          onKeyDown={handleKeyDown}
+          onBlur={close}
+        />
+        <button id="search-btn" type="submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="M15.5 15.500 21 21" />
+          </svg>
+        </button>
+      </div>
+      <Twine className="twine-front" path="M63 173C38 174 20 158 19 128S42 50 32 0" />
 
       {open && (
         <ul id="search-suggestions" role="listbox" aria-label="Suggestions">

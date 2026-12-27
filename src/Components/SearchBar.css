@@ -1,29 +1,160 @@
+/* A brown paper tag, like the ones tied to plants at a nursery */
+#search-container {
+  --paper: #d9b283;
+  --ink: #33210c;
+
+  position: fixed;
+  top: 54px;
+  left: 50%;
+  z-index: 1;
+  width: min(580px, calc(100vw - 48px));
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  transform: translateX(-50%);
+  animation: pull-down .28s cubic-bezier(.2, 0, 0, 1);
+}
+
+/* It slides in from above the screen, on its string. */
+@keyframes pull-down {
+  from {
+    translate: 0 -170px;
+  }
+}
+
+.kraft-tag {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 66px;
+  padding-left: 62px;
+  background-color: var(--paper);
+  clip-path: polygon(24px 0, 100% 0, 100% 100%, 24px 100%, 0 44px, 0 22px);
+  transition: background-color .15s;
+}
+
+.kraft-tag:focus-within {
+  background-color: #e0bd92;
+}
+
+.tag-hole {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #232220;
+  box-shadow: 0 0 0 5px #f1dfc3;
+}
+
+/* Lined up so the ends of the string meet in the hole */
+.twine {
+  position: absolute;
+  top: -140px;
+  left: -30px;
+  width: 80px;
+  height: 180px;
+  fill: none;
+  stroke: #f3e6cb;
+  stroke-width: 3;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.twine-front {
+  filter: drop-shadow(0 1.5px 1px rgba(60, 35, 5, .55));
+}
+
+.twine-back {
+  stroke: #c9b48c;
+}
+
+#search-form {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 22px;
+}
+
+#search-form::placeholder {
+  color: #5f411d;
+  opacity: 1;
+}
+
+#search-form:focus {
+  outline: none;
+}
+
+#search-btn {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 22px;
+  border: none;
+  background: none;
+  transition: background-color .15s;
+}
+
+#search-btn:hover,
+#search-btn:focus-visible {
+  outline: none;
+  background-color: #c99e6b;
+}
+
+#search-btn svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+/* Suggestions: a slip of the same paper with tear lines */
 #search-suggestions {
   position: absolute;
   top: 100%;
   right: 0;
-  left: 0;
-  z-index: 1;
-  margin-top: 6px;
-  padding: 6px 0;
-  border-radius: 4px;
-  background-color: white;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
-  color: var(--dark);
-  font-family: Georgia, 'Times New Roman', Times, serif;
+  left: 24px;
+  margin-top: 8px;
+  padding: 5px 0;
+  background-color: var(--paper);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
   font-size: 18px;
   list-style: none;
   text-align: left;
 }
 
 #search-suggestions li {
-  padding: 9px 26px;
+  padding: 10px 20px 10px 38px;
   text-transform: capitalize;
   cursor: pointer;
 }
 
+#search-suggestions li + li {
+  border-top: 1px dashed #b08551;
+}
+
 #search-suggestions li:hover,
 #search-suggestions li[aria-selected="true"] {
-  background-color: var(--bkgd);
-  color: var(--medgreen);
+  background-color: #c99e6b;
+}
+
+/* On phones the tag hangs below the close button. */
+@media (max-width: 800px) {
+  #search-container {
+    top: 100px;
+  }
+
+  #search-form {
+    font-size: 19px;
+  }
+
+  #search-btn {
+    padding: 0 16px;
+  }
 }

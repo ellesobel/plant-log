@@ -30,65 +30,6 @@
 }
 
 
-.search-box #search-form {
-  box-sizing: border-box;
-  flex: 1;
-  min-width: 0;
-  padding: 14px 18px;
-  border: none;
-  background-color: white;
-  color: var(--dark);
-  font-family: Georgia, 'Times New Roman', Times, serif;
-  font-size: 21px;
-}
-
-#search-form::placeholder {
-  color: #8a8672;
-}
-
-#search-form:focus {
-  outline: none;
-}
-
-#search-btn {
-  padding: 0 24px;
-  border: none;
-  background-color: var(--medgreen);
-  color: var(--bkgd);
-  font-family: Georgia, 'Times New Roman', Times, serif;
-  font-size: 18px;
-  transition: background-color .15s;
-}
-
-#search-container {
-  position: fixed;
-  top: 50px;
-  left: 50%;
-  display: flex;
-  box-sizing: border-box;
-  width: min(580px, calc(100vw - 40px));
-  padding: 8px;
-  border-radius: 4px;
-  background-color: white;
-  transform: translateX(-50%);
-  animation: pull-down .28s cubic-bezier(.2, 0, 0, 1);
-}
-
-#search-container:focus-within {
-  outline: 3px solid var(--palegreen);
-}
-
-/* The search bar slides in from above the screen. */
-@keyframes pull-down {
-  from {
-    translate: 0 -160px;
-  }
-}
-
-#search-btn:hover {
-  background-color: var(--dark);
-}
-
 .close-button:hover {
   background-color: var(--bkgd);
   color: var(--medgreen);
@@ -209,22 +150,8 @@
 
 /* On phones the search bar sits below the close button. */
 @media (max-width: 800px) {
-  #search-container {
-    top: 100px;
-  }
-
   .search-box {
     padding-top: 175px;
-  }
-
-  .search-box #search-form {
-    padding: 12px;
-    font-size: 17px;
-  }
-
-  #search-btn {
-    padding: 0 16px;
-    font-size: 16px;
   }
 }
 
