@@ -40,11 +40,19 @@ function PlantPage() {
     return (
         <div className="plant-page">
 
-            <img
-                src={photo.src.replace(/(inaturalist.*)\/medium\./, '$1/large.')}
-                onError={photo.onError}
-                alt={plantData.common_name || ''}
-            />
+            <figure className="plant-photo">
+                <img
+                    src={photo.src.replace(/(inaturalist.*)\/medium\./, '$1/large.')}
+                    onError={photo.onError}
+                    alt={plantData.common_name || ''}
+                />
+                {photo.credit && (
+                    <figcaption>
+                        Photo: {photo.credit}, via{' '}
+                        <a href={photo.link} target="_blank" rel="noreferrer">iNaturalist</a>
+                    </figcaption>
+                )}
+            </figure>
             <div className='plant-facts'>
                 <h1 id="plant-name">{plantData.common_name}</h1>
                 <h2 id="plant-scientific-name">{plantData.scientific_name}</h2>
@@ -54,12 +62,6 @@ function PlantPage() {
                     {loading
                         ? <p className="rating-text">Loading plant details...</p>
                         : <QuickFacts plant={plantData} />}
-                    {photo.credit && (
-                        <p className="photo-credit">
-                            Photo: {photo.credit}, via{' '}
-                            <a href={photo.link} target="_blank" rel="noreferrer">iNaturalist</a>
-                        </p>
-                    )}
                 </div>
                 <div id="back-garden-btn">
                     <NavLink to="/garden" id="back-garden-link" end> Return to Garden </NavLink>
