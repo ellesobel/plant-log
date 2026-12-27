@@ -66,7 +66,7 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.25 }}
+      transition={{ duration: 0.15 }}
     >
       <button className="close-button" onClick={closeOverlay}>X</button>
 
@@ -96,25 +96,25 @@ function AddPlantOverlay({ addPlant, closeOverlay }) {
                 {message && (
                   <motion.p
                     className="search-message"
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, ease: 'easeOut' }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.15 }}
                   >
                     {message}
                   </motion.p>
                 )}
               </div>
               <div className="search-results">
-                {searchResults.map((plant, index) => (
+                {searchResults.map((plant) => (
                   <motion.button
                     key={plant.id}
                     type="button"
                     className="plant-result"
                     aria-label={`Select ${plant.common_name}`}
                     onClick={() => handleSelectPlant(plant)}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: index * 0.05, ease: 'easeOut' }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.15 }}
                   >
                     <PlantPhoto plant={toPhotoInfo(plant)} alt="" renew={false} />
                     <FitText as="span" className="plant-result-name" maxSize={20} minSize={13} maxHeight={70}>{plant.common_name}</FitText>

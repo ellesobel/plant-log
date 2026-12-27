@@ -72,6 +72,14 @@
   transform: translateX(-50%);
   display: flex;
   overflow-y: hidden;
+  animation: pull-down .28s cubic-bezier(.2, 0, 0, 1);
+}
+
+/* The search bar slides in from above the screen. */
+@keyframes pull-down {
+  from {
+    translate: 0 -160px;
+  }
 }
 
 #search-btn:hover {
@@ -147,7 +155,7 @@
   color: var(--medgreen);
   font-family: 'Times New Roman', Times, serif;
   outline: 4px solid transparent;
-  transition: translate .2s ease, outline-color .2s ease, box-shadow .2s ease, filter .2s ease;
+  transition: outline-color .12s, filter .12s;
 }
 
 .plant-result img {
@@ -170,25 +178,19 @@
   align-content: center;
   text-transform: capitalize;
   color: inherit;
-  transition: background-color .2s ease, color .2s ease;
+  transition: background-color .12s, color .12s;
 }
 
 /* Highlight the plant that a click will pick... */
 .plant-result:hover,
 .plant-result:focus-visible {
-  translate: 0 -8px;
   outline-color: var(--lightgreen);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6);
 }
 
 .plant-result:hover .plant-result-name,
 .plant-result:focus-visible .plant-result-name {
   background-color: var(--medgreen);
   color: var(--bkgd);
-}
-
-.plant-result:active {
-  translate: 0 -3px;
 }
 
 /* ...and dim the others. */
