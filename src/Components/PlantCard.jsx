@@ -68,7 +68,7 @@ function PlantCard({
     { label: 'Care', icon: 'trowel', fact: maintenance },
   ].filter(({ fact }) => fact);
   const dates = isDead ? formatLifespan(plant.date, plant.deathDate) : formatDate(plant.date);
-  const entryText = latestEntry?.note || (latestEntry?.died ? 'Moved to the graveyard' : 'Added a photo');
+  const entryText = latestEntry?.note || (latestEntry?.died ? 'This plant died' : 'Added a photo');
   const scientificName = plant.scientificName || details?.scientific_name?.[0];
 
   return (

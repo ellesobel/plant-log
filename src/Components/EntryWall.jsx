@@ -23,7 +23,7 @@ function EntryWall({ entries, showNames = true, onOpen }) {
                 {showNames && <h4>{entry.plantName}</h4>}
                 <small>{showNames ? day : formatDate(entry.date)}</small>
               </div>
-              {entry.died && <div className="entry-death"><GravestoneIcon /> Moved to the graveyard</div>}
+              {entry.died && <div className="entry-death"><GravestoneIcon /> This plant died</div>}
               {entry.note && <p>{entry.note}</p>}
             </button>
           </li>

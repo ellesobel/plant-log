@@ -79,7 +79,7 @@ function EntryDialog({ open, setOpen, plants, save, remove, onDeath, linkToPlant
                   : entry.plantName}
               </h2>
               <small>{formatDate(entry.date, LONG_DATE)}</small>
-              {entry.died && <div className="entry-death"><GravestoneIcon /> Moved to the graveyard</div>}
+              {entry.died && <div className="entry-death"><GravestoneIcon /> This plant died</div>}
               {entry.note && <p>{entry.note}</p>}
               {asking !== 'delete' && (
                 <div className="entry-actions">
