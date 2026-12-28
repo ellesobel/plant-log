@@ -1,0 +1,62 @@
+.then-and-now {
+    width: 90%;
+    text-align: left;
+}
+
+.then-and-now-photos {
+    position: relative;
+    max-width: 550px;
+}
+
+.now-photo,
+.then-photo {
+    display: block;
+    box-sizing: border-box;
+    padding: 10px;
+    border: none;
+    border-radius: var(--radius);
+    background-color: var(--photo-paper);
+    box-shadow: var(--shadow-paper);
+    transition: box-shadow .15s;
+}
+
+.now-photo:hover,
+.then-photo:hover {
+    box-shadow: var(--shadow-paper-hover);
+}
+
+.now-photo {
+    width: 73%;
+    margin-left: 27%;
+    text-align: right;
+}
+
+.now-photo small {
+    display: block;
+    margin-top: 9px;
+    color: var(--ink-muted);
+    font-size: var(--text-caption);
+}
+
+.then-photo {
+    position: absolute;
+    left: 1%;
+    bottom: 9%;
+    width: 35%;
+    rotate: -4deg;
+}
+
+.now-photo img,
+.then-photo img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+.now-photo img {
+    aspect-ratio: 4 / 3;
+}
+
+.then-photo img {
+    aspect-ratio: 1;
+}

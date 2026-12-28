@@ -23,3 +23,8 @@ export function formatLifespan(date, deathDate) {
   const sameYear = date.slice(0, 4) === deathDate.slice(0, 4);
   return `${sameYear ? start.split(',')[0] : start} – ${formatDate(deathDate)}`;
 }
+
+// Whole days from one "2026-12-27" date to another.
+export function countDays(from, to) {
+  return Math.round((Date.parse(to) - Date.parse(from)) / 86400000);
+}

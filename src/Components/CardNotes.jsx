@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
+import './Tape.css';
 import { formatDate } from '../dates';
 import PinIcon from './PinIcon';
 
@@ -50,7 +51,7 @@ function CardNotes({ pinnedNote, entry }) {
       )}
       {entry && (
         <div className="card-slip" title="Latest diary entry" ref={slip} style={{ marginTop: pinnedNote ? GAP : GAP_ALONE }}>
-          <small>{formatDate(entry.date, { month: 'numeric', day: 'numeric' })}</small>
+          <span className="tape">{formatDate(entry.date, { month: 'numeric', day: 'numeric' })}</span>
           <p ref={slipText}>{entry.text}</p>
         </div>
       )}
