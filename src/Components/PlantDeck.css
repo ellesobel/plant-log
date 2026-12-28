@@ -1,22 +1,19 @@
-.plant-deck{
-    display: flex;
-    flex-wrap: wrap;
+/* As many columns of cards as fit, up to five, centered on the page */
+.plant-deck {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 220px);
+    justify-content: center;
     gap: 20px;
-    padding: 40px;
+    box-sizing: border-box;
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 48px 40px 100px; /* room for the graveyard button under the last row */
     position: relative;
-    transition: all .5s ease;
 }
 
-@media(max-width:700px) {
-    .plant-deck{
-        justify-content: center;
-        transition: all .5s ease;
-    }
-}
-
-@media(min-width:1100px) {
-    .plant-deck{
-        padding: 5% 20%;
-        transition: all .5s ease;
+@media (min-width: 1100px) {
+    .plant-deck {
+        width: 76%;
+        padding: 48px 0;
     }
 }
