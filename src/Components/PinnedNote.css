@@ -13,7 +13,7 @@
     border-radius: var(--radius);
     background-color: var(--paper);
     text-align: left;
-    box-shadow: var(--shadow-paper);
+    box-shadow: var(--shadow-flat);
 }
 
 .pinned-note .pin-icon {
