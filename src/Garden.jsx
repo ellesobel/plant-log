@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import PlantDeck from './Components/PlantDeck';
 import HomeLink from './Components/HomeLink';
 import { getToday } from './dates';
-import { saveEntry } from './diary';
-import { loadPlants } from './plants';
+import { deleteEntry, saveEntry } from './diary';
+import { loadPlants, markDead, revive } from './plants';
 import AddPlantOverlay from './Components/AddPlantOverlay';
 import { NavLink } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
@@ -12,43 +12,47 @@ import './Garden.css';
 function Garden() {
   const [plants, setPlants] = useState(() => loadPlants('plants'));
   const [showOverlay, setShowOverlay] = useState(false);
-  const [deadPlants, setDeadPlants] = useState(() => loadPlants('deadPlants'));
+  // Plants that were just marked dead and can still be brought back. They're
+  // already in the graveyard, but keep their place here until the time is up.
+  // Each uid leads to its diary entry's id, once that's saved.
+  const [buried, setBuried] = useState({});
 
   useEffect(() => {
-    localStorage.setItem('plants', JSON.stringify(plants));
-  }, [plants]);
-
-  useEffect(() => {
-    localStorage.setItem('deadPlants', JSON.stringify(deadPlants));
-  }, [deadPlants]);
+    localStorage.setItem('plants', JSON.stringify(plants.filter(({ uid }) => !buried[uid])));
+  }, [plants, buried]);
 
   const addPlant = (newPlant) => {
     setPlants(prev => [...prev, newPlant]);
   };
 
-  const handleKillPlant = (plantToKill) => {
-    const deadPlant = { ...plantToKill, deathDate: getToday() };
+  const handleKillPlant = ({ uid, name }) => {
+    const date = getToday();
+    markDead(uid, date);
 
-    setPlants(prev => {
-      const updatedPlants = prev.filter(p => p !== plantToKill);
-      localStorage.setItem('plants', JSON.stringify(updatedPlants)); 
-      return updatedPlants;
-    });
+    const id = crypto.randomUUID();
+    const entrySaved = saveEntry({ id, plantUid: uid, plantName: name, date, note: '', photo: null, died: true })
+      .then(() => id)
+      .catch((error) => console.error('Could not add the death to the diary:', error));
+    setBuried((prev) => ({ ...prev, [uid]: entrySaved }));
+  };
 
-    setDeadPlants(prev => {
-      const updatedDeadPlants = [...prev, deadPlant];
-      localStorage.setItem('deadPlants', JSON.stringify(updatedDeadPlants));
-      return updatedDeadPlants;
-    });
+  const stopHoldingPlace = (uid) => setBuried((prev) => {
+    const rest = { ...prev };
+    delete rest[uid];
+    return rest;
+  });
 
-    saveEntry({
-      plantUid: deadPlant.uid,
-      plantName: deadPlant.name,
-      date: deadPlant.deathDate,
-      note: '',
-      photo: null,
-      died: true,
-    }).catch((error) => console.error('Could not add the death to the diary:', error));
+  const undoKill = (uid) => {
+    revive(uid);
+    buried[uid]
+      .then((id) => id && deleteEntry(id))
+      .catch((error) => console.error('Could not remove the death from the diary:', error));
+    stopHoldingPlace(uid);
+  };
+
+  const finishKill = (uid) => {
+    setPlants((prev) => prev.filter((plant) => plant.uid !== uid));
+    stopHoldingPlace(uid);
   };
 
   return (
@@ -73,7 +77,13 @@ function Garden() {
         )}
       </AnimatePresence>
 
-      <PlantDeck plants={plants} handleKillPlant={handleKillPlant} />
+      <PlantDeck
+        plants={plants}
+        handleKillPlant={handleKillPlant}
+        buried={buried}
+        undoKill={undoKill}
+        finishKill={finishKill}
+      />
 
       <footer>
         <NavLink to="/graveyard" id="graveyard-link" className="btn btn-secondary" end>Visit plant graveyard</NavLink>

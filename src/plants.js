@@ -32,6 +32,18 @@ export function markDead(uid, deathDate) {
   localStorage.setItem('plants', JSON.stringify(plants.filter((p) => p.uid !== uid)));
 }
 
+// Takes a plant back out of the graveyard. Throws if there's no space.
+export function revive(uid) {
+  const deadPlants = loadPlants('deadPlants');
+  const deadPlant = deadPlants.find((p) => p.uid === uid);
+  if (!deadPlant) return;
+
+  const plant = { ...deadPlant };
+  delete plant.deathDate;
+  localStorage.setItem('plants', JSON.stringify([...loadPlants('plants'), plant]));
+  localStorage.setItem('deadPlants', JSON.stringify(deadPlants.filter((p) => p.uid !== uid)));
+}
+
 // Changes a plant's pinned note, wherever the plant is. Throws if there's no space.
 export function savePinnedNote(uid, details) {
   for (const key of ['plants', 'deadPlants']) {
