@@ -41,7 +41,7 @@ function PlantDiary({ plant, plants, onDeath }) {
           <EntryWall entries={ownEntries} showNames={false} onOpen={(entry) => setOpen({ entry })} />
         )}
 
-        {open && <EntryDialog open={open} setOpen={setOpen} plants={plants} save={save} remove={remove} onDeath={onDeath} />}
+        {open && <EntryDialog linkToPlant={false} open={open} setOpen={setOpen} plants={plants} save={save} remove={remove} onDeath={onDeath} />}
       </section>
     </>
   );
