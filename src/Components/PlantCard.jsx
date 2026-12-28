@@ -1,5 +1,5 @@
 import './PlantCard.css';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import ReactCardFlip from 'react-card-flip';
 import { Link } from 'react-router-dom';
 
@@ -33,9 +33,14 @@ function PlantCard({ plant, diaryPhoto, latestEntry, diaryLoaded, handleKillPlan
     }
   };
 
+  // The card stays on screen while it fades out, so ignore extra clicks.
+  const killed = useRef(false);
+
   const killPlant = (e) => {
     e.stopPropagation(); // don't flip the card
+    if (killed.current) return;
     handleKillPlant(plant);
+    killed.current = true;
   };
 
   const { water, sun, maintenance } = getCareFacts(details || {});

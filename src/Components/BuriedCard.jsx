@@ -1,5 +1,5 @@
 import './BuriedCard.css';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import GravestoneIcon from './GravestoneIcon';
 
 const TIME_TO_UNDO = 8000;
@@ -8,9 +8,12 @@ const TIME_TO_UNDO = 8000;
 function BuriedCard({ plant, onUndo, onDone }) {
   const [waiting, setWaiting] = useState(false); // don't vanish from under the pointer
 
+  // The time could run out while this fades away after Undo.
+  const undone = useRef(false);
+
   useEffect(() => {
     if (waiting) return;
-    const timer = setTimeout(onDone, TIME_TO_UNDO);
+    const timer = setTimeout(() => { if (!undone.current) onDone(); }, TIME_TO_UNDO);
     return () => clearTimeout(timer);
     // Only restart when the pointer or focus moves, not on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -23,7 +26,7 @@ function BuriedCard({ plant, onUndo, onDone }) {
       <button
         type="button"
         className="btn btn-small"
-        onClick={onUndo}
+        onClick={() => { undone.current = true; onUndo(); }}
         onMouseEnter={() => setWaiting(true)}
         onMouseLeave={() => setWaiting(false)}
         onFocus={() => setWaiting(true)}

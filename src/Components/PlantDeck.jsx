@@ -18,12 +18,13 @@ function PlantDeck({ plants, handleKillPlant, buried = {}, undoKill, finishKill,
       <AnimatePresence mode="popLayout">
         {plants.map((plant) => (
           <motion.div
-            key={plant.uid}
+            // A new key makes the card and its Undo outline fade into each other.
+            key={buried[plant.uid] ? `${plant.uid}-buried` : plant.uid}
             layout="position"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
+            transition={{ duration: buried[plant.uid] ? 0.5 : 0.2, ease: 'easeOut' }}
           >
             {buried[plant.uid] ? (
               <BuriedCard
