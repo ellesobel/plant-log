@@ -10,7 +10,7 @@ import CardNotes from './CardNotes';
 import EntryPhoto from './EntryPhoto';
 import FitText from './FitText';
 import GravestoneIcon from './GravestoneIcon';
-import PencilIcon from './PencilIcon';
+import JournalIcon from './JournalIcon';
 import PlantPhoto from './PlantPhoto';
 import RatingIcons from './RatingIcons';
 
@@ -111,7 +111,7 @@ function PlantCard({ plant, diaryPhoto, latestEntry, diaryLoaded, handleKillPlan
                 aria-label={`Write a diary entry about ${plant.name}`}
                 title="Write a diary entry"
               >
-                <PencilIcon />
+                <JournalIcon />
               </Link>
               <button
                 type="button"
