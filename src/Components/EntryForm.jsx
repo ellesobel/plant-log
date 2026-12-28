@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { getToday } from '../dates';
 import { shrinkPhoto } from '../diary';
 import EntryPhoto from './EntryPhoto';
-import PlantPhoto from './PlantPhoto';
+import PlantPicker from './PlantPicker';
 
 function EntryForm({ entry, plants, onChange, onSave, onCancel }) {
   const [plantUid, setPlantUid] = useState(entry.plantUid || '');
@@ -73,21 +73,11 @@ function EntryForm({ entry, plants, onChange, onSave, onCancel }) {
 
       <fieldset>
         <legend>Plant</legend>
-        <div className="entry-plants">
-          {choices.map((plant) => (
-            <label key={plant.uid}>
-              <input
-                type="radio"
-                name="plant"
-                value={plant.uid}
-                checked={plant.uid === plantUid}
-                onChange={() => { update(setPlantUid)(plant.uid); setDied(false); }}
-              />
-              <PlantPhoto plant={{ ...plant, perenualUrl: plant.imageUrl }} alt="" renew={false} />
-              {plant.name}
-            </label>
-          ))}
-        </div>
+        <PlantPicker
+          plants={choices}
+          value={plantUid}
+          onChange={(uid) => { update(setPlantUid)(uid); setDied(false); }}
+        />
       </fieldset>
 
       <div className="entry-fields">

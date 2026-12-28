@@ -1,0 +1,94 @@
+.plant-picker {
+    position: relative;
+    margin-top: 4px;
+}
+
+.entry-plants {
+    display: flex;
+    gap: 14px;
+    padding: 6px 4px;
+    overflow-x: auto;
+    scroll-padding: 0 72px;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-left, 0px), #000 calc(100% - var(--fade-right, 0px)), transparent);
+}
+
+.entry-plants label {
+    position: relative;
+    flex: 0 0 104px;
+    color: var(--ink-muted);
+    font-size: var(--text-small);
+    text-align: center;
+    text-transform: capitalize;
+    cursor: pointer;
+}
+
+.entry-plants::-webkit-scrollbar {
+    display: none;
+}
+
+.entry-plants input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.entry-plants img {
+    display: block;
+    width: 104px;
+    height: 80px;
+    margin-bottom: 6px;
+    border-radius: var(--radius);
+    object-fit: cover;
+    background-color: var(--line);
+    outline: 3px solid transparent;
+}
+
+.entry-plants label:hover img {
+    outline-color: var(--green-pale);
+}
+
+.entry-plants label:has(:checked) {
+    color: var(--green);
+}
+
+.entry-plants label:has(:checked) img {
+    outline-color: var(--green);
+}
+
+/* On the faded edges, level with the middle of the photos */
+.plant-picker-arrow {
+    position: absolute;
+    top: 26px;
+    display: flex;
+    padding: 8px;
+    border: none;
+    border-radius: var(--radius-round);
+    background: none;
+    color: var(--green);
+    cursor: pointer;
+    transition: background-color .15s;
+}
+
+.plant-picker-left {
+    left: -6px;
+}
+
+.plant-picker-right {
+    right: -6px;
+}
+
+.plant-picker-arrow svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.plant-picker-arrow:hover {
+    background-color: var(--hover-veil);
+}

@@ -137,53 +137,11 @@ html:has(.entry-dialog[open]) {
     font-size: var(--text-body);
 }
 
-.entry-plants {
-    display: flex;
-    gap: 14px;
-    margin-top: 4px;
-    padding: 6px 4px;
-    overflow-x: auto;
-}
-
-.entry-plants label {
-    position: relative;
-    flex: 0 0 104px;
-    color: var(--ink-muted);
-    font-size: var(--text-small);
-    text-align: center;
-    text-transform: capitalize;
-    cursor: pointer;
-}
-
-.entry-plants input,
 .entry-photo-field input {
     position: absolute;
     width: 1px;
     height: 1px;
     opacity: 0;
-}
-
-.entry-plants img {
-    display: block;
-    width: 104px;
-    height: 80px;
-    margin-bottom: 6px;
-    border-radius: var(--radius);
-    object-fit: cover;
-    background-color: var(--line);
-    outline: 3px solid transparent;
-}
-
-.entry-plants label:hover img {
-    outline-color: var(--green-pale);
-}
-
-.entry-plants label:has(:checked) {
-    color: var(--green);
-}
-
-.entry-plants label:has(:checked) img {
-    outline-color: var(--green);
 }
 
 .entry-dialog :focus-visible,
