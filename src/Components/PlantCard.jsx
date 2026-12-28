@@ -70,8 +70,6 @@ function PlantCard({ plant, diaryPhoto, latestEntry, diaryLoaded, handleKillPlan
           )}
         </button>
 
-        <small>{isDead ? dates : `Added ${dates}`}</small>
-
         <CardNotes
           pinnedNote={plant.details}
           entry={latestEntry && { text: entryText, date: latestEntry.date }}

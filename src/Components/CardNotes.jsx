@@ -4,7 +4,7 @@ import './Tape.css';
 import { formatDate } from '../dates';
 import PinIcon from './PinIcon';
 
-// Space above the slip for its tape, under a pinned note or right under the date.
+// Space above the slip for its tape, under a pinned note or at the top.
 const GAP = 14;
 const GAP_ALONE = 6;
 const MOST_LINES = 8;
