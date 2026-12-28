@@ -5,10 +5,12 @@ import GravestoneIcon from './Components/GravestoneIcon';
 import PinnedNote from './Components/PinnedNote';
 import PlantDiary from './Components/PlantDiary';
 import QuickFacts from './Components/QuickFacts';
+import Watering from './Components/Watering';
 import './PlantPage.css'
 import { formatLifespan } from './dates';
 import { fetchDetails, getSavedDetails } from './perenual';
-import { loadAllPlants, savePinnedNote } from './plants';
+import { loadAllPlants, updatePlant } from './plants';
+import { suggestDays } from './watering';
 import { toPhotoInfo, usePlantPhoto } from './usePlantPhoto';
 
 function PlantPage() {
@@ -36,6 +38,11 @@ function PlantPage() {
             });
         return () => { active = false; };
     }, [id, loading]);
+
+    const change = (changes) => {
+        updatePlant(gardenPlant.uid, changes);
+        setPlants(loadAllPlants());
+    };
 
     // Until the details arrive, or if they aren't available for this plant,
     // use what was saved when it was added to the garden.
@@ -86,10 +93,15 @@ function PlantPage() {
                         <PinnedNote
                             key={gardenPlant.uid}
                             note={gardenPlant.details}
-                            onSave={(note) => {
-                                savePinnedNote(gardenPlant.uid, note);
-                                setPlants(loadAllPlants());
-                            }}
+                            onSave={(note) => change({ details: note })}
+                        />
+                    )}
+                    {gardenPlant && !isDead && !loading && (
+                        <Watering
+                            key={`water-${gardenPlant.uid}`}
+                            plant={gardenPlant}
+                            suggested={suggestDays(details)}
+                            onSave={change}
                         />
                     )}
                     <p className="description">{plantData.description}</p>

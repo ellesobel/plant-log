@@ -1,11 +1,12 @@
 import './PlantCard.css';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ReactCardFlip from 'react-card-flip';
 import { Link } from 'react-router-dom';
 
 import { getCareFacts } from '../careFacts';
 import { formatDate, formatLifespan } from '../dates';
 import { fetchDetails, getSavedDetails, hasFreeDetails } from '../perenual';
+import { needsWater } from '../watering';
 import CardNotes from './CardNotes';
 import EntryPhoto from './EntryPhoto';
 import FitText from './FitText';
@@ -13,9 +14,15 @@ import GravestoneIcon from './GravestoneIcon';
 import JournalIcon from './JournalIcon';
 import PlantPhoto from './PlantPhoto';
 import RatingIcons from './RatingIcons';
+import WaterTape from './WaterTape';
+
+const TIME_TO_UNDO = 4000;
 
 // The front shows your latest diary photo of the plant, if there is one.
-function PlantCard({ plant, diaryPhoto, latestEntry, diaryLoaded, handleKillPlant, isDead = false }) {
+function PlantCard({
+  plant, diaryPhoto, latestEntry, diaryLoaded, handleKillPlant, isDead = false,
+  justWatered = false, toggleWatered, finishWatering,
+}) {
   const [flipped, setFlipped] = useState(false);
   const [details, setDetails] = useState(() => getSavedDetails(plant.id));
   const [loading, setLoading] = useState(false);
@@ -43,6 +50,17 @@ function PlantCard({ plant, diaryPhoto, latestEntry, diaryLoaded, handleKillPlan
     killed.current = true;
   };
 
+  // The tape says "Watered" for a moment before it comes off.
+  useEffect(() => {
+    if (!justWatered) return;
+    const timer = setTimeout(() => finishWatering(plant.uid), TIME_TO_UNDO);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [justWatered, plant.uid]);
+
+  const taped = !isDead && (justWatered || needsWater(plant));
+  const tape = { show: taped, watered: justWatered, name: plant.name, onClick: () => toggleWatered(plant) };
+
   const { water, sun, maintenance } = getCareFacts(details || {});
   const ratings = isDead ? [] : [
     { label: 'Water', icon: 'drop', fact: water },
@@ -55,19 +73,23 @@ function PlantCard({ plant, diaryPhoto, latestEntry, diaryLoaded, handleKillPlan
 
   return (
     <ReactCardFlip isFlipped={flipped} flipDirection="horizontal">
-      <button type="button" className="card card-front" onClick={flip} inert={flipped ? '' : undefined}>
-        {diaryPhoto && <EntryPhoto photo={diaryPhoto} alt={plant.name} className="card-photo" />}
-        {!diaryPhoto && diaryLoaded && (
-          <PlantPhoto plant={{ ...plant, perenualUrl: plant.imageUrl }} className="card-photo" />
-        )}
-        <div className="card-caption">
-          <FitText as="h4" className="card-name" maxSize={20} minSize={13} maxHeight={46}>{plant.name}</FitText>
-          <small>{dates}</small>
-        </div>
-      </button>
+      <div className="card-side" inert={flipped ? '' : undefined}>
+        <button type="button" className="card card-front" onClick={flip}>
+          {diaryPhoto && <EntryPhoto photo={diaryPhoto} alt={plant.name} className="card-photo" />}
+          {!diaryPhoto && diaryLoaded && (
+            <PlantPhoto plant={{ ...plant, perenualUrl: plant.imageUrl }} className="card-photo" />
+          )}
+          <div className="card-caption">
+            <FitText as="h4" className="card-name" maxSize={20} minSize={13} maxHeight={46}>{plant.name}</FitText>
+            <small>{dates}</small>
+          </div>
+        </button>
+        <WaterTape {...tape} />
+      </div>
 
       {/* Clicking anywhere flips it back; the name is a button for keyboards. */}
-      <div className="card card-back" onClick={flip} inert={flipped ? undefined : ''}>
+      <div className={`card card-back ${taped ? 'card-taped' : ''}`} onClick={flip} inert={flipped ? undefined : ''}>
+        <WaterTape {...tape} back />
         <button type="button" className="card-title" aria-label={`${plant.name}, flip card`}>
           <FitText as="h4" className="card-name" maxSize={20} minSize={13} maxHeight={46}>{plant.name}</FitText>
           {scientificName && (

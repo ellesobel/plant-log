@@ -1,0 +1,44 @@
+.watering {
+    flex-wrap: wrap;
+}
+
+.watering .drop-icon {
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+}
+
+.watering-text {
+    flex: 1 1 150px;
+    min-width: 0;
+    line-height: 1.45;
+}
+
+.watering-text small {
+    color: var(--ink-muted);
+    font-size: var(--text-small);
+}
+
+.watering-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    margin-bottom: 14px;
+}
+
+.watering-fields label {
+    color: var(--green);
+}
+
+.watering-fields input {
+    display: block;
+    box-sizing: border-box;
+    width: 170px;
+    margin-top: 7px;
+    padding: 9px 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background-color: var(--photo-paper);
+    color: var(--ink);
+    font-size: var(--text-body);
+}

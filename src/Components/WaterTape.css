@@ -1,0 +1,35 @@
+.drop-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    fill: var(--water);
+}
+
+.water-tape {
+    top: -10px;
+    left: calc(50% - 64px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 128px;
+    height: 28px;
+    border: none;
+    /* solid, so the photo under it doesn't show through the words */
+    background: linear-gradient(var(--tape), var(--tape)), var(--paper);
+    line-height: 1;
+}
+
+.water-tape:hover {
+    background: linear-gradient(var(--tape), var(--tape)), var(--kraft);
+}
+
+.water-tape:focus-visible {
+    text-decoration: underline;
+}
+
+/* The same strip from behind, so it's the mirror image */
+.water-tape-back {
+    clip-path: polygon(100% 0, 0 0, 3% 18%, 0 36%, 4% 55%, 1% 76%, 3% 100%, 98% 100%, 96% 80%, 100% 62%, 97% 42%, 99% 22%);
+    rotate: 2deg;
+}

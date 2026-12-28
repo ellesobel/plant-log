@@ -4,6 +4,7 @@ import HomeLink from './Components/HomeLink';
 import { getToday } from './dates';
 import { deleteEntry, saveEntry } from './diary';
 import { loadPlants, markDead, revive } from './plants';
+import { needsWater } from './watering';
 import AddPlantOverlay from './Components/AddPlantOverlay';
 import { NavLink } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
@@ -55,6 +56,33 @@ function Garden() {
     stopHoldingPlace(uid);
   };
 
+  // Plants whose tape was just clicked, each with the day it was watered before.
+  const [justWatered, setJustWatered] = useState({});
+
+  const setLastWatered = (uid, lastWatered) => setPlants((prev) => (
+    prev.map((plant) => (plant.uid === uid ? { ...plant, lastWatered } : plant))
+  ));
+
+  const finishWatering = (uid) => setJustWatered((prev) => {
+    const rest = { ...prev };
+    delete rest[uid];
+    return rest;
+  });
+
+  const toggleWatered = ({ uid, lastWatered }) => {
+    if (justWatered[uid]) {
+      setLastWatered(uid, justWatered[uid]);
+      finishWatering(uid);
+    } else {
+      setLastWatered(uid, getToday());
+      setJustWatered((prev) => ({ ...prev, [uid]: lastWatered }));
+    }
+  };
+
+  // Thirsty plants come first. One that was just watered stays put for a moment.
+  const isTaped = (plant) => needsWater(plant) || Boolean(justWatered[plant.uid]);
+  const sortedPlants = [...plants].sort((a, b) => isTaped(b) - isTaped(a));
+
   return (
     <div className="garden" id="garden">
       <HomeLink />
@@ -78,7 +106,10 @@ function Garden() {
       </AnimatePresence>
 
       <PlantDeck
-        plants={plants}
+        plants={sortedPlants}
+        justWatered={justWatered}
+        toggleWatered={toggleWatered}
+        finishWatering={finishWatering}
         handleKillPlant={handleKillPlant}
         buried={buried}
         undoKill={undoKill}

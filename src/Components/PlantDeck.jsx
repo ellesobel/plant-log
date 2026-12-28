@@ -4,7 +4,11 @@ import BuriedCard from "./BuriedCard";
 import PlantCard from "./PlantCard";
 import { useDiary } from "../useDiary";
 
-function PlantDeck({ plants, handleKillPlant, buried = {}, undoKill, finishKill, isDead = false }) {
+function PlantDeck({
+  plants, isDead = false,
+  handleKillPlant, buried = {}, undoKill, finishKill,
+  justWatered = {}, toggleWatered, finishWatering,
+}) {
   const { entries, failed } = useDiary();
   const loaded = entries || failed;
 
@@ -39,6 +43,9 @@ function PlantDeck({ plants, handleKillPlant, buried = {}, undoKill, finishKill,
                 latestEntry={entries?.find((entry) => entry.plantUid === plant.uid)}
                 diaryLoaded={Boolean(loaded)}
                 handleKillPlant={handleKillPlant}
+                justWatered={Boolean(justWatered[plant.uid])}
+                toggleWatered={toggleWatered}
+                finishWatering={finishWatering}
                 isDead={isDead}
               />
             )}

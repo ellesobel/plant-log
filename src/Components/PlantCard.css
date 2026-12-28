@@ -52,12 +52,23 @@
     padding: 0 2px;
 }
 
+/* Holds the tape, which can't go inside the front's button */
+.card-side {
+    position: relative;
+}
+
 /* Back: a field guide page */
 .card-back {
+    position: relative;
     gap: 8px;
     padding: 14px;
     border-radius: var(--radius);
     background-color: var(--paper);
+}
+
+/* Room for the tape above the name */
+.card-taped {
+    padding-top: 26px;
 }
 
 .card-title {

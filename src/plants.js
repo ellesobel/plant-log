@@ -44,13 +44,14 @@ export function revive(uid) {
   localStorage.setItem('deadPlants', JSON.stringify(deadPlants.filter((p) => p.uid !== uid)));
 }
 
-// Changes a plant's pinned note, wherever the plant is. Throws if there's no space.
-export function savePinnedNote(uid, details) {
+// Changes a plant's pinned note or watering, wherever the plant is.
+// Throws if there's no space.
+export function updatePlant(uid, changes) {
   for (const key of ['plants', 'deadPlants']) {
     const plants = loadPlants(key);
     if (!plants.some((plant) => plant.uid === uid)) continue;
     localStorage.setItem(key, JSON.stringify(
-      plants.map((plant) => (plant.uid === uid ? { ...plant, details } : plant)),
+      plants.map((plant) => (plant.uid === uid ? { ...plant, ...changes } : plant)),
     ));
   }
 }
